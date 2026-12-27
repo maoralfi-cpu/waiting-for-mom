@@ -1,0 +1,26 @@
+{
+  "name": "מתי אמא מגיעה לאוטו?",
+  "short_name": "מתי אמא?",
+  "description": "משחק משפחתי אופליין באוטו לניחוש מתי אמא מגיעה לרכב, כולל תירוצים וארון גביעים.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "he",
+  "theme_color": "#FFD93D",
+  "background_color": "#E8F6FF",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

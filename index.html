@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>מתי אמא מגיעה לאוטו? 🚗💥</title>
+    <meta name="theme-color" content="#FFD93D">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="מתי אמא?">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <style>
+        /* =========================================================
+           עיצוב קומיקס / פופ-ארט צבעוני לילדים (100% אופליין)
+        ========================================================= */
+        :root {
+            --yellow: #FFD93D;
+            --red: #FF5D5D;
+            --blue: #4D96FF;
+            --green: #6BCB77;
+            --purple: #C084FC;
+            --orange: #FF9F1C;
+            --cream: #FFF8E7;
+            --sky: #E0F4FF;
+            --white: #FFFFFF;
+            --ink: #111111;
+            --border-w: 3.5px;
+            --shadow: 5px 5px 0 #111111;
+            --shadow-sm: 3px 3px 0 #111111;
+            --radius: 20px;
+            --radius-sm: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Trebuchet MS", "Arial Rounded MT Bold", "Segoe UI", Tahoma, Arial, sans-serif;
+            background-color: var(--sky);
+            /* תבנית נקודות קומיקס (Halftone) ב-CSS טהור */
+            background-image:
+                radial-gradient(rgba(77, 150, 255, 0.25) 2.5px, transparent 2.5px),
+                radial-gradient(rgba(255, 217, 61, 0.25) 2.5px, transparent 2.5px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: var(--ink);
+            min-height: 100vh;
+            line-height: 1.45;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 12px 14px;
+        }
+
+        /* כותרת קומיקס וגיבור העמוד */
+        .hero-card {
+            background: var(--yellow);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px 16px 10px;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title-wrap {
+            flex: 1;
+        }
+
+        .comic-sticker {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            border: 3px solid var(--ink);
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            transform: rotate(-3deg);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .hero-title {
+            font-size: clamp(1.4rem, 5.8vw, 1.9rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--ink);
+            text-shadow: 2px 2px 0 var(--white);
+        }
+
+        .hero-sub {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .sound-btn {
+            background: var(--white);
+            border: 3px solid var(--ink);
+            box-shadow: var(--shadow-sm);
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            font-size: 1.35rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .sound-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: none;
+        }
+
+        /* אנימציית המכונית המצוירת בראש העמוד */
+        .hero-car-wrap {
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .car-svg {
+            width: 100%;
+            max-width: 310px;
+            height: auto;
+            overflow: visible;
+        }
+
+        @keyframes carBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2.5px); }
+        }
+
+        @keyframes puffFloat {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 0.9; }
+            100% { transform: translate(24px, -14px) scale(1.4); opacity: 0; }
+        }
+
+        @keyframes blinkBeam {
+            0%, 49%, 100% { opacity: 0.85; }
+            50%, 85% { opacity: 0.25; }
+        }
+
+        .car-body-group {
+            animation: carBounce 0.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .exhaust-puff {
+            animation: puffFloat 1.4s ease-out infinite;
+            transform-origin: center;
+        }
+        .exhaust-puff.p2 { animation-delay: 0.5s; }
+        .exhaust-puff.p3 { animation-delay: 1s; }
+
+        .headlight-beam {
+            animation: blinkBeam 1.6s infinite;
+        }
+
+        /* תפריט ניווט קומיקס */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .nav-tab {
+            border: var(--border-w) solid var(--ink);
+            background: var(--white);
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 900;
+            padding: 12px 10px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
+        }
+
+        .nav-tab.active {
+            background: var(--blue);
+            color: var(--white);
+            transform: rotate(-1deg);
+        }
+
+        .nav-tab:active:not(:disabled) {
+            transform: translate(3px, 3px);
+            box-shadow: none;
+        }
+
+        .nav-tab:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* כרטיס קומיקס כללי */
+        .card {
+            background: var(--white);
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .card.cream { background: var(--cream); }
+        .card.yellow { background: var(--yellow); }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--purple);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            transform: rotate(2deg);
+            white-space: nowrap;
+        }
+
+        /* רשימת שחקנים ואווטרים מצוירים */
+        .player-row {
+            background: var(--cream);
+            border: 3px solid var(--ink);
+            border-radius: var(--radius-sm);
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .player-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .avatar-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 3px solid var(--ink);
+            background: var(--yellow);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0 var(--ink);
+            flex-shrink: 0;
+            transition: transform 0.15s;
+        }
+
+        .avatar-btn:active {
+            transform: scale(0.88) rotate(-10deg);
+        }
+
+        .player-name-input {
+            flex: 1;
+            background: var(--white);
+            border: 3px solid var(--ink);
+            color: var(--ink);
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 900;
+            min-width: 0;
+        }
+
+        .player-name-input:focus {
+            outline: none;
+            background: #FEF9C3;
+        }
+
+        .del-btn {
+            background: var(--red);
+            color: var(--white);
+            border: 3px solid var(--ink);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0 var(--ink);
+            flex-shrink: 0;
+        }
+
+        .del-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        .time-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .time-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--white);
+            padding: 4px;
+            border-radius: 12px;
+            border: 3px solid var(--ink);
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .step-btn {
+            background: var(--orange);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0 var(--ink);
+            user-select: none;
+        }
+
+        .step-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        .time-val {
+            text-align: center;
+            min-width: 44px;
+        }
+
+        .time-val .num {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.05;
+        }
+
+        .time-val .lbl {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .time-colon {
+            font-weight: 900;
+            font-size: 1.4rem;
+        }
+
+        /* כפתורים קפיציים בסגנון קומיקס */
+        .btn {
+            width: 100%;
+            border: var(--border-w) solid var(--ink);
+            border-radius: var(--radius-sm);
+            padding: 15px 18px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+            transition: transform 0.1s, box-shadow 0.1s;
+            color: var(--ink);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translate(4px, 4px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+        }
+
+        .btn-success {
+            background: var(--green);
+            font-size: 1.25rem;
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            border-style: dashed;
+            padding: 12px;
+            font-size: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .helper-text {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* =========================================================
+           מסך 2: לוח מרוץ קומיקס + סצנת "איפה אמא?" + בועת דיבור
+        ========================================================= */
+        .timer-board {
+            background: var(--blue);
+            color: var(--white);
+            text-align: center;
+            padding: 16px;
+        }
+
+        .timer-pill {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--ink);
+            border: 3px solid var(--ink);
+            border-radius: 999px;
+            padding: 3px 14px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            box-shadow: 2px 2px 0 var(--ink);
+            transform: rotate(-1.5deg);
+            margin-bottom: 8px;
+        }
+
+        .timer-display {
+            font-size: clamp(3.6rem, 17vw, 5.2rem);
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            color: var(--white);
+            -webkit-text-stroke: 2.5px var(--ink);
+            text-shadow: 4px 4px 0 var(--ink);
+            margin: 6px 0 12px;
+        }
+
+        /* סצנת דרך מצוירת - איפה אמא עכשיו? */
+        .road-scene {
+            background: var(--cream);
+            border: 3px solid var(--ink);
+            border-radius: var(--radius-sm);
+            padding: 10px 10px 12px;
+            margin-bottom: 14px;
+            color: var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .road-title {
+            font-size: 0.85rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .road-track {
+            position: relative;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            background: #E2E8F0;
+            border: 3px solid var(--ink);
+            border-radius: 12px;
+        }
+
+        .road-track::after {
+            content: "";
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            top: 50%;
+            height: 0;
+            border-top: 3px dashed #64748B;
+            z-index: 1;
+        }
+
+        .road-node {
+            position: relative;
+            z-index: 2;
+            font-size: 1.5rem;
+            background: var(--white);
+            border: 2.5px solid var(--ink);
+            border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mom-runner {
+            position: absolute;
+            z-index: 3;
+            font-size: 1.85rem;
+            top: 50%;
+            transform: translateY(-56%);
+            transition: right 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(2px 2px 0 #111);
+        }
+
+        /* בועת דיבור קומיקס */
+        .speech-bubble {
+            position: relative;
+            background: var(--white);
+            color: var(--ink);
+            border: 3px solid var(--ink);
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            box-shadow: 3px 3px 0 var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+        }
+
+        .speech-bubble::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            right: 26px;
+            border-width: 0 10px 12px 10px;
+            border-style: solid;
+            border-color: transparent transparent var(--ink) transparent;
+        }
+
+        .speech-bubble::after {
+            content: "";
+            position: absolute;
+            top: -8px;
+            right: 28px;
+            border-width: 0 8px 9px 8px;
+            border-style: solid;
+            border-color: transparent transparent var(--white) transparent;
+        }
+
+        .speech-emoji {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .speech-text strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--red);
+        }
+
+        .speech-text span {
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        /* תגיות ניחושים חיים */
+        .live-guesses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .live-guess-pill {
+            background: var(--yellow);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .live-guess-pill.passed {
+            background: #CBD5E1;
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+
+        /* בינגו תירוצים עם חותמת "בול!" */
+        .excuses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 370px) {
+            .excuses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .excuse-btn {
+            position: relative;
+            background: var(--cream);
+            border: 3px solid var(--ink);
+            color: var(--ink);
+            border-radius: var(--radius-sm);
+            padding: 14px 10px;
+            font-size: 0.92rem;
+            font-weight: 900;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--ink);
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.12s, background-color 0.15s;
+        }
+
+        .excuse-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .excuse-btn.checked {
+            background: #DCFCE7;
+        }
+
+        @keyframes stampPop {
+            0% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+            70% { transform: scale(0.92) rotate(-10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+        }
+
+        .stamp-mark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-12deg);
+            background: var(--red);
+            color: var(--white);
+            border: 3px solid var(--ink);
+            border-radius: 8px;
+            padding: 2px 10px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            box-shadow: 2px 2px 0 var(--ink);
+            pointer-events: none;
+            animation: stampPop 0.22s ease-out forwards;
+            white-space: nowrap;
+        }
+
+        .add-excuse-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .add-excuse-row input {
+            flex: 1;
+            background: var(--cream);
+            border: 3px solid var(--ink);
+            color: var(--ink);
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .add-excuse-row button {
+            background: var(--purple);
+            color: var(--ink);
+            border: 3px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 0 16px;
+            border-radius: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .add-excuse-row button:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        /* =========================================================
+           מסך 3: תוצאות הסיבוב עם מדבקת פיצוץ (BAM!)
+        ========================================================= */
+        .winner-banner {
+            background: var(--yellow);
+            border: 4px solid var(--ink);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            padding: 22px 16px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .starburst {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            border: 3.5px solid var(--ink);
+            border-radius: 16px;
+            padding: 6px 18px;
+            font-size: 1rem;
+            font-weight: 900;
+            transform: rotate(-4deg);
+            box-shadow: 3px 3px 0 var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .winner-banner .trophy {
+            font-size: 3.2rem;
+            display: block;
+            margin: 4px 0;
+        }
+
+        .winner-banner h2 {
+            font-size: 1.65rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+            text-shadow: 2px 2px 0 var(--white);
+        }
+
+        .winner-banner p {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .rank-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            background: var(--cream);
+            border: 3px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .rank-item.is-winner {
+            background: var(--yellow);
+        }
+
+        .rank-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rank-pos {
+            font-size: 1.4rem;
+            font-weight: 900;
+            width: 34px;
+            text-align: center;
+        }
+
+        .rank-name {
+            font-weight: 900;
+            font-size: 1.05rem;
+        }
+
+        .rank-guess {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .rank-diff {
+            font-weight: 900;
+            font-size: 0.85rem;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--white);
+            border: 2.5px solid var(--ink);
+            white-space: nowrap;
+        }
+
+        .rank-item.is-winner .rank-diff {
+            background: var(--green);
+        }
+
+        .chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chip {
+            background: var(--yellow);
+            color: var(--ink);
+            border: 2.5px solid var(--ink);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* =========================================================
+           מסך 4: ארון הגביעים ושיאי משפחה
+        ========================================================= */
+        .records-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .record-box {
+            background: var(--cream);
+            border: 3px solid var(--ink);
+            border-radius: var(--radius-sm);
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 12px 6px;
+            text-align: center;
+        }
+
+        .record-box .r-icon { font-size: 1.6rem; margin-bottom: 4px; }
+        .record-box .r-val {
+            font-size: 0.98rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            color: var(--red);
+        }
+        .record-box .r-lbl { font-size: 0.72rem; font-weight: 800; margin-top: 2px; }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            padding: 10px 6px;
+            text-align: right;
+            border-bottom: 2.5px solid var(--ink);
+        }
+
+        th {
+            font-size: 0.82rem;
+            font-weight: 900;
+            background: var(--yellow);
+        }
+
+        td.num-col, th.num-col {
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            font-weight: 900;
+        }
+
+        .history-item {
+            background: var(--cream);
+            border: 3px solid var(--ink);
+            border-radius: var(--radius-sm);
+            box-shadow: 3px 3px 0 var(--ink);
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .history-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .history-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 900;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .hidden { display: none !important; }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* הודעת Toast קומיקס */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: var(--ink);
+            color: var(--yellow);
+            border: 3px solid var(--white);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.92rem;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+            z-index: 1000;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* חלון אישור כפול לאיפוס */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1001;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border: 4px solid var(--ink);
+            border-radius: var(--radius);
+            box-shadow: 6px 6px 0 var(--ink);
+            padding: 20px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-box h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 8px; }
+        .modal-box p { font-size: 0.95rem; font-weight: 700; margin-bottom: 18px; }
+        .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    </style>
+</head>
+<body>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="app-container">
+        <!-- כותרת גיבור + מכונית מצוירת ב-SVG -->
+        <header class="hero-card">
+            <div class="hero-top">
+                <div class="hero-title-wrap">
+                    <span class="comic-sticker">משחק משפחתי באוטו!</span>
+                    <h1 class="hero-title">מתי אמא מגיעה לאוטו?</h1>
+                    <p class="hero-sub">כולם כבר חגורים... עובד 100% אופליין! <span style="display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:rgba(17,17,17,0.1);font-size:0.75rem;font-weight:700;letter-spacing:0.02em;">v1.0</span></p>
+                </div>
+                <button id="soundToggle" class="sound-btn" title="השתק / הפעל צלילים" aria-label="השתק או הפעל צלילים">🔊</button>
+            </div>
+
+            <div class="hero-car-wrap">
+                <svg class="car-svg" viewBox="0 0 320 115" xmlns="http://www.w3.org/2000/svg" aria-label="מכונית משפחתית מצוירת מחכה לאמא">
+                    <!-- פסי כביש -->
+                    <rect x="8" y="96" width="304" height="12" rx="6" fill="#334155" stroke="#111" stroke-width="3"></rect>
+                    <line x1="25" y1="102" x2="60" y2="102" stroke="#FFD93D" stroke-width="3" stroke-dasharray="12 10"></line>
+                    <line x1="95" y1="102" x2="170" y2="102" stroke="#FFD93D" stroke-width="3" stroke-dasharray="12 10"></line>
+                    <line x1="205" y1="102" x2="295" y2="102" stroke="#FFD93D" stroke-width="3" stroke-dasharray="12 10"></line>
+
+                    <!-- ענני עשן מצוירים -->
+                    <circle class="exhaust-puff" cx="250" cy="84" r="7" fill="#FFFFFF" stroke="#111" stroke-width="2.5"></circle>
+                    <circle class="exhaust-puff p2" cx="262" cy="80" r="9" fill="#FFFFFF" stroke="#111" stroke-width="2.5"></circle>
+                    <circle class="exhaust-puff p3" cx="275" cy="76" r="6" fill="#FFFFFF" stroke="#111" stroke-width="2.5"></circle>
+
+                    <!-- גוף הרכב המצויר -->
+                    <g class="car-body-group">
+                        <!-- אלומת פנס קדמי מהבהבת -->
+                        <polygon class="headlight-beam" points="58,64 12,48 12,84" fill="#FFD93D" opacity="0.75"></polygon>
+
+                        <!-- אגזוז -->
+                        <rect x="234" y="79" width="16" height="7" rx="3" fill="#94A3B8" stroke="#111" stroke-width="3"></rect>
+
+                        <!-- גג המכונית -->
+                        <path d="M98,52 L118,22 L205,22 L226,52 Z" fill="#4D96FF" stroke="#111" stroke-width="4" stroke-linejoin="round"></path>
+                        <!-- חלונות -->
+                        <path d="M108,50 L122,29 L160,29 L160,50 Z" fill="#E0F4FF" stroke="#111" stroke-width="3" stroke-linejoin="round"></path>
+                        <path d="M167,50 L167,29 L200,29 L216,50 Z" fill="#E0F4FF" stroke="#111" stroke-width="3" stroke-linejoin="round"></path>
+                        <!-- דמויות קטנות יושבות ומחכות -->
+                        <text x="130" y="48" font-size="18">👨</text>
+                        <text x="172" y="48" font-size="17">👧</text>
+                        <text x="190" y="48" font-size="17">👦</text>
+
+                        <!-- גוף תחתון -->
+                        <rect x="58" y="49" width="182" height="36" rx="14" fill="#FF5D5D" stroke="#111" stroke-width="4"></rect>
+                        <!-- פס קישוט -->
+                        <rect x="66" y="64" width="166" height="7" rx="3.5" fill="#FFD93D" stroke="#111" stroke-width="2.5"></rect>
+                        <!-- פנס קדמי -->
+                        <circle cx="66" cy="64" r="7" fill="#FFF8E7" stroke="#111" stroke-width="3"></circle>
+                        <!-- פנס אחורי -->
+                        <rect x="231" y="57" width="10" height="12" rx="4" fill="#FF9F1C" stroke="#111" stroke-width="2.5"></rect>
+                    </g>
+
+                    <!-- גלגלים -->
+                    <circle cx="102" cy="86" r="15" fill="#1E293B" stroke="#111" stroke-width="4"></circle>
+                    <circle cx="102" cy="86" r="6" fill="#FFD93D" stroke="#111" stroke-width="2.5"></circle>
+                    <circle cx="198" cy="86" r="15" fill="#1E293B" stroke="#111" stroke-width="4"></circle>
+                    <circle cx="198" cy="86" r="6" fill="#FFD93D" stroke="#111" stroke-width="2.5"></circle>
+                </svg>
+            </div>
+        </header>
+
+        <!-- לשוניות ניווט -->
+        <nav class="nav-tabs" aria-label="ניווט ראשי">
+            <button id="tabGame" class="nav-tab active" onclick="switchTab('game')">🎮 המשחק</button>
+            <button id="tabBoard" class="nav-tab" onclick="switchTab('board')">🏆 ארון הגביעים</button>
+        </nav>
+
+        <!-- מסך 1: הגדרת שחקנים וניחושים -->
+        <section id="viewSetup">
+            <div class="card">
+                <div class="card-title">
+                    <span>👨‍👩‍👧‍👦 השחקנים והניחושים</span>
+                    <span id="playerCountBadge" class="badge">4 שחקנים</span>
+                </div>
+                <p style="font-size:0.82rem; font-weight:700; margin-bottom:10px; color:#475569;">טיפ: לחצו על האווטר שליד השם כדי להחליף דמות!</p>
+
+                <div id="playersList"></div>
+
+                <button class="btn btn-outline" onclick="addPlayer()">➕ הוסף עוד שחקן/ית</button>
+            </div>
+
+            <button id="startBtn" class="btn btn-primary" onclick="startTimer()">
+                🚀 יוצאים לדרך! התחל מדידה
+            </button>
+            <p id="startHelper" class="helper-text">4 שחקנים מוכנים! כולם חגורים?</p>
+        </section>
+
+        <!-- מסך 2: מדידת זמן + סצנת "איפה אמא?" + בינגו תירוצים עם חותמות -->
+        <section id="viewTimer" class="hidden">
+            <div class="card timer-board">
+                <span class="timer-pill">⏱️ הזמן מאז שכולם באוטו</span>
+                <div id="timerDisplay" class="timer-display">00:00</div>
+
+                <!-- סצנת דרך מצוירת -->
+                <div class="road-scene">
+                    <div class="road-title">🗺️ איפה אמא עכשיו?</div>
+                    <div class="road-track">
+                        <div class="road-node" title="דלת הבית">🏠</div>
+                        <div class="road-node" title="שכחה משהו!">🧦</div>
+                        <div class="road-node" title="מרוץ לאוטו">🚗</div>
+                        <div id="momRunner" class="mom-runner" style="right: 8%;">🏃‍♀️</div>
+                    </div>
+                </div>
+
+                <!-- בועת דיבור קומיקס -->
+                <div class="speech-bubble">
+                    <div id="moodEmoji" class="speech-emoji">😌</div>
+                    <div class="speech-text">
+                        <strong id="moodTitle">מתחילים!</strong>
+                        <span id="moodDesc">היא בטח כבר נועלת את הדלת...</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="stopTimer()">
+                    🎉 בום! אמא הגיעה לאוטו!
+                </button>
+
+                <div id="liveGuesses" class="live-guesses"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>📝 בינגו תירוצים!</span>
+                    <span id="excuseCountBadge" class="badge">0 תפסנו</span>
+                </div>
+                <p style="font-size:0.82rem; font-weight:700; margin-bottom:10px; color:#475569;">לחצו על תירוץ שקרה כדי להטביע חותמת "בול!"</p>
+
+                <div id="excusesGrid" class="excuses-grid"></div>
+
+                <div class="add-excuse-row">
+                    <input id="newExcuseInput" type="text" placeholder="קרה תירוץ חדש? כתבו כאן..." maxlength="40" onkeypress="if(event.key==='Enter') addCustomExcuse()">
+                    <button onclick="addCustomExcuse()">הוסף!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- מסך 3: תוצאות הסיבוב -->
+        <section id="viewResults" class="hidden">
+            <div class="winner-banner">
+                <span class="starburst">💥 ניצחון! BAM! 💥</span>
+                <span class="trophy">🏆</span>
+                <h2 id="winnerTitle">הזוכה: ...</h2>
+                <p id="winnerSubtitle">הזמן הסופי של אמא: 00:00</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>🥇 הפודיום של הסיבוב</span>
+                </div>
+                <div id="resultsRanking"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>📝 התירוצים שנתפסו בסיבוב</span>
+                    <span id="resultExcuseCount" class="badge">0</span>
+                </div>
+                <div id="resultExcusesList" class="chip-list"></div>
+            </div>
+
+            <button class="btn btn-blue" onclick="saveAndNewRound()">
+                💾 שמור והתחל סיבוב חדש!
+            </button>
+        </section>
+
+        <!-- מסך 4: ארון הגביעים, שיאים והיסטוריה -->
+        <section id="viewLeaderboard" class="hidden">
+            <div class="card yellow">
+                <div class="card-title">
+                    <span>🏅 שיאי משפחה</span>
+                </div>
+                <div class="records-grid">
+                    <div class="record-box">
+                        <div class="r-icon">⚡</div>
+                        <div id="recFastest" class="r-val">--:--</div>
+                        <div class="r-lbl">הכי מהיר של אמא</div>
+                    </div>
+                    <div class="record-box">
+                        <div class="r-icon">🐢</div>
+                        <div id="recSlowest" class="r-val">--:--</div>
+                        <div class="r-lbl">הכי ארוך של אמא</div>
+                    </div>
+                    <div class="record-box">
+                        <div class="r-icon">🎯</div>
+                        <div id="recBestGuess" class="r-val">--</div>
+                        <div class="r-lbl">הניחוש המדויק ביותר</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>👑 טבלת מובילים</span>
+                    <span id="totalRoundsBadge" class="badge">0 סיבובים</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>שחקן/ית</th>
+                                <th class="num-col">ניצחונות</th>
+                                <th class="num-col">סיבובים</th>
+                                <th class="num-col">הפרש ממוצע</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody"></tbody>
+                    </table>
+                </div>
+                <p id="emptyBoardMsg" class="helper-text hidden">עדיין אין סיבובים. שחקו את הסיבוב הראשון!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <span>🕒 היסטוריית סיבובים</span>
+                </div>
+                <div id="historyList"></div>
+                <p id="emptyHistoryMsg" class="helper-text hidden">עדיין אין היסטוריה.</p>
+            </div>
+
+            <button class="btn btn-danger" onclick="openResetModal()">
+                🗑️ איפוס כל הנתונים והיסטוריה
+            </button>
+        </section>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- חלון אישור כפול לאיפוס -->
+    <div id="resetModal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <h3 id="resetModalTitle">לאפס הכל?</h3>
+            <p id="resetModalText">פעולה זו תמחק את ארון הגביעים, השיאים וכל היסטוריית הסיבובים.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" style="border-style:solid" onclick="closeResetModal()">ביטול</button>
+                <button id="resetConfirmBtn" class="btn btn-danger" onclick="handleResetConfirm()">כן, להמשיך</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           מנוע צלילי קומיקס סינתטי (Web Audio API - אופליין 100%)
+        ========================================================= */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function ensureAudio() {
+            if (!soundEnabled) return null;
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(type) {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            if (type === 'boing') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            } else if (type === 'stamp') {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(160, now);
+                osc.frequency.exponentialRampToValueAtTime(55, now + 0.12);
+                gain.gain.setValueAtTime(0.32, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            } else if (type === 'fanfare') {
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                    gain.gain.setValueAtTime(0.08, now + i * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.25);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.1);
+                    osc.stop(now + i * 0.1 + 0.26);
+                });
+            }
+        }
+
+        /* =========================================================
+           ניהול מצב ושמירה מקומית (localStorage)
+        ========================================================= */
+        const STORAGE_KEY = 'momCarGameComic_v2';
+        const AVATARS = ['👨', '👧', '👦', '🧒', '🦸‍♂️', '🦸‍♀️', '🐱', '🐶', '🦊', '🐼', '🐸', '🤖'];
+
+        const DEFAULT_PLAYERS = [
+            { id: 'p1', name: 'אבא', avatar: '👨', min: 2, sec: 30 },
+            { id: 'p2', name: 'ילד/ה 1', avatar: '👧', min: 3, sec: 0 },
+            { id: 'p3', name: 'ילד/ה 2', avatar: '👦', min: 4, sec: 0 },
+            { id: 'p4', name: 'ילד/ה 3', avatar: '🧒', min: 5, sec: 0 }
+        ];
+
+        const DEFAULT_EXCUSES = [
+            'רק נועלת נעליים',
+            'איפה המפתחות?!',
+            'שכחה מטען / טלפון',
+            'שירותים בשנייה האחרונה',
+            'חוזרת לכבות אור / מזגן',
+            'בודקת שהדלת נעולה פעמיים',
+            'הלכה להביא מים לדרך',
+            'עוד שנייה מול המראה',
+            'עונה להודעה דחופה'
+        ];
+
+        let state = {
+            soundEnabled: true,
+            players: [],
+            history: [],
+            customExcuses: []
+        };
+
+        let timerInterval = null;
+        let startTimeMs = 0;
+        let elapsedSeconds = 0;
+        let selectedExcuses = new Set();
+        let currentRoundResult = null;
+        let resetStep = 0;
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.soundEnabled = parsed.soundEnabled !== false;
+                    state.players = Array.isArray(parsed.players) && parsed.players.length > 0
+                        ? parsed.players
+                        : JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+                    state.history = Array.isArray(parsed.history) ? parsed.history : [];
+                    state.customExcuses = Array.isArray(parsed.customExcuses) ? parsed.customExcuses : [];
+                } else {
+                    state.players = JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+                }
+            } catch (e) {
+                state.players = JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+            }
+            soundEnabled = state.soundEnabled;
+            updateSoundIcon();
+        }
+
+        function saveData() {
+            try {
+                state.soundEnabled = soundEnabled;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function updateSoundIcon() {
+            document.getElementById('soundToggle').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        document.getElementById('soundToggle').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            updateSoundIcon();
+            saveData();
+            if (soundEnabled) playTone('boing');
+            showToast(soundEnabled ? 'הצלילים פועלים! 🔊' : 'הצלילים הושתקו 🔇');
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        function formatMMSS(totalSec) {
+            const s = Math.max(0, Math.round(totalSec));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+        }
+
+        function formatDiffText(diffSec) {
+            if (diffSec === 0) return 'בול! 🎯';
+            if (diffSec === 1) return 'הפרש שנייה!';
+            return `הפרש ${diffSec} שנ'`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function switchTab(tab) {
+            if (timerInterval && tab === 'board') {
+                showToast('קודם עצרו את השעון כשאמא מגיעה!');
+                return;
+            }
+            playTone('boing');
+            const tabGame = document.getElementById('tabGame');
+            const tabBoard = document.getElementById('tabBoard');
+
+            if (tab === 'game') {
+                tabGame.classList.add('active');
+                tabBoard.classList.remove('active');
+                document.getElementById('viewLeaderboard').classList.add('hidden');
+                if (currentRoundResult) {
+                    document.getElementById('viewResults').classList.remove('hidden');
+                } else {
+                    document.getElementById('viewSetup').classList.remove('hidden');
+                }
+            } else {
+                tabGame.classList.remove('active');
+                tabBoard.classList.add('active');
+                document.getElementById('viewSetup').classList.add('hidden');
+                document.getElementById('viewTimer').classList.add('hidden');
+                document.getElementById('viewResults').classList.add('hidden');
+                document.getElementById('viewLeaderboard').classList.remove('hidden');
+                renderLeaderboard();
+            }
+        }
+
+        /* =========================================================
+           מסך 1: שחקנים וניחושים
+        ========================================================= */
+        function renderPlayers() {
+            const list = document.getElementById('playersList');
+            list.innerHTML = '';
+
+            state.players.forEach((p, idx) => {
+                const avatar = p.avatar || AVATARS[idx % AVATARS.length];
+                const row = document.createElement('div');
+                row.className = 'player-row';
+                row.innerHTML = `
+                    <div class="player-top">
+                        <button class="avatar-btn" title="החלף אווטר" onclick="cycleAvatar(${idx})">${avatar}</button>
+                        <input
+                            type="text"
+                            class="player-name-input"
+                            value="${escapeHtml(p.name)}"
+                            placeholder="שם השחקן/ית"
+                            onchange="updatePlayerName(${idx}, this.value)"
+                        />
+                        <button class="del-btn" title="מחק שחקן" onclick="removePlayer(${idx})" ${state.players.length <= 2 ? 'style="opacity:0.4"' : ''}>✖</button>
+                    </div>
+                    <div class="time-controls">
+                        <div class="time-group">
+                            <button class="step-btn" onclick="stepTime(${idx}, 'min', -1)" aria-label="הורד דקה">−</button>
+                            <div class="time-val">
+                                <span class="num">${String(p.min).padStart(2, '0')}</span>
+                                <span class="lbl">דקות</span>
+                            </div>
+                            <button class="step-btn" onclick="stepTime(${idx}, 'min', 1)" aria-label="הוסף דקה">+</button>
+                        </div>
+                        <span class="time-colon">:</span>
+                        <div class="time-group">
+                            <button class="step-btn" onclick="stepTime(${idx}, 'sec', -10)" aria-label="הורד 10 שניות">−</button>
+                            <div class="time-val">
+                                <span class="num">${String(p.sec).padStart(2, '0')}</span>
+                                <span class="lbl">שניות</span>
+                            </div>
+                            <button class="step-btn" onclick="stepTime(${idx}, 'sec', 10)" aria-label="הוסף 10 שניות">+</button>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+
+            document.getElementById('playerCountBadge').textContent = `${state.players.length} שחקנים`;
+            validateStartButton();
+        }
+
+        function cycleAvatar(idx) {
+            playTone('boing');
+            const cur = state.players[idx].avatar || AVATARS[0];
+            const nextIdx = (AVATARS.indexOf(cur) + 1) % AVATARS.length;
+            state.players[idx].avatar = AVATARS[nextIdx];
+            saveData();
+            renderPlayers();
+        }
+
+        function addPlayer() {
+            playTone('boing');
+            const newId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+            state.players.push({
+                id: newId,
+                name: `שחקן/ית ${state.players.length + 1}`,
+                avatar: AVATARS[state.players.length % AVATARS.length],
+                min: 3,
+                sec: 0
+            });
+            saveData();
+            renderPlayers();
+        }
+
+        function removePlayer(idx) {
+            if (state.players.length <= 2) {
+                showToast('צריך לפחות 2 שחקנים למשחק!');
+                return;
+            }
+            playTone('boing');
+            state.players.splice(idx, 1);
+            saveData();
+            renderPlayers();
+        }
+
+        function updatePlayerName(idx, val) {
+            state.players[idx].name = val.trim() || `שחקן/ית ${idx + 1}`;
+            saveData();
+            validateStartButton();
+        }
+
+        function stepTime(idx, field, delta) {
+            playTone('boing');
+            const p = state.players[idx];
+            if (field === 'min') {
+                p.min = Math.max(0, Math.min(59, p.min + delta));
+            } else {
+                let total = p.min * 60 + p.sec + delta;
+                total = Math.max(0, Math.min(59 * 60 + 50, total));
+                p.min = Math.floor(total / 60);
+                p.sec = total % 60;
+            }
+            saveData();
+            renderPlayers();
+        }
+
+        function validateStartButton() {
+            const validCount = state.players.filter(p => p.name.trim().length > 0 && (p.min * 60 + p.sec) > 0).length;
+            const btn = document.getElementById('startBtn');
+            const helper = document.getElementById('startHelper');
+            if (validCount >= 2) {
+                btn.disabled = false;
+                helper.textContent = `${validCount} שחקנים מוכנים! כולם חגורים?`;
+            } else {
+                btn.disabled = true;
+                helper.textContent = 'נדרשים לפחות 2 שחקנים עם ניחוש גדול מ-0 שניות';
+            }
+        }
+
+        /* =========================================================
+           מסך 2: טיימר פעיל + סצנת דרך + בינגו תירוצים
+        ========================================================= */
+        function startTimer() {
+            playTone('fanfare');
+            currentRoundResult = null;
+            selectedExcuses = new Set();
+            elapsedSeconds = 0;
+            startTimeMs = Date.now();
+
+            document.getElementById('viewSetup').classList.add('hidden');
+            document.getElementById('viewTimer').classList.remove('hidden');
+            document.getElementById('tabBoard').disabled = true;
+
+            renderExcuses();
+            updateTimerUI();
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                elapsedSeconds = Math.floor((Date.now() - startTimeMs) / 1000);
+                updateTimerUI();
+            }, 250);
+        }
+
+        function updateTimerUI() {
+            document.getElementById('timerDisplay').textContent = formatMMSS(elapsedSeconds);
+
+            const moodEmoji = document.getElementById('moodEmoji');
+            const moodTitle = document.getElementById('moodTitle');
+            const moodDesc = document.getElementById('moodDesc');
+            const runner = document.getElementById('momRunner');
+
+            if (elapsedSeconds < 30) {
+                moodEmoji.textContent = '😌';
+                moodTitle.textContent = 'המנוע כבר חם!';
+                moodDesc.textContent = 'היא בטח כבר נועלת את הדלת ממש עכשיו!';
+                runner.style.right = '10%';
+            } else if (elapsedSeconds < 90) {
+                moodEmoji.textContent = '🤨';
+                moodTitle.textContent = 'אופס...';
+                moodDesc.textContent = 'נראה לי שנמצאה גרב אבודה או מפתח סורר!';
+                runner.style.right = '34%';
+            } else if (elapsedSeconds < 180) {
+                moodEmoji.textContent = '😬';
+                moodTitle.textContent = 'איפה היא?!';
+                moodDesc.textContent = 'היא בטח חזרה לבדוק שהמזגן באמת כבוי!';
+                runner.style.right = '48%';
+            } else if (elapsedSeconds < 300) {
+                moodEmoji.textContent = '😂';
+                moodTitle.textContent = 'שיא משפחתי בדרך!';
+                moodDesc.textContent = 'כדאי להוציא חטיפים — אנחנו כאן לעוד קצת!';
+                runner.style.right = '68%';
+            } else {
+                moodEmoji.textContent = '🏕️';
+                moodTitle.textContent = 'מצב קמפינג!';
+                moodDesc.textContent = 'הקמנו אוהל במושב האחורי. מישהו זוכר לאן נוסעים?';
+                runner.style.right = '84%';
+            }
+
+            const liveBox = document.getElementById('liveGuesses');
+            liveBox.innerHTML = state.players.map(p => {
+                const gSec = p.min * 60 + p.sec;
+                const passed = elapsedSeconds > gSec;
+                const av = p.avatar || '🙂';
+                return `<span class="live-guess-pill ${passed ? 'passed' : ''}">${av} ${escapeHtml(p.name)}: ${formatMMSS(gSec)}</span>`;
+            }).join('');
+        }
+
+        function getAllExcuses() {
+            return [...DEFAULT_EXCUSES, ...state.customExcuses];
+        }
+
+        function renderExcuses() {
+            const grid = document.getElementById('excusesGrid');
+            const all = getAllExcuses();
+            grid.innerHTML = '';
+
+            all.forEach(exc => {
+                const isChecked = selectedExcuses.has(exc);
+                const btn = document.createElement('button');
+                btn.className = 'excuse-btn' + (isChecked ? ' checked' : '');
+                btn.innerHTML = `<span>${escapeHtml(exc)}</span>${isChecked ? '<span class="stamp-mark">בול! נתפסה!</span>' : ''}`;
+                btn.onclick = () => toggleExcuse(exc);
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('excuseCountBadge').textContent = `${selectedExcuses.size} תפסנו`;
+        }
+
+        function toggleExcuse(exc) {
+            if (selectedExcuses.has(exc)) {
+                selectedExcuses.delete(exc);
+                playTone('boing');
+            } else {
+                selectedExcuses.add(exc);
+                playTone('stamp');
+            }
+            renderExcuses();
+        }
+
+        function addCustomExcuse() {
+            const input = document.getElementById('newExcuseInput');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!getAllExcuses().includes(val)) {
+                state.customExcuses.push(val);
+                saveData();
+            }
+            selectedExcuses.add(val);
+            input.value = '';
+            playTone('stamp');
+            renderExcuses();
+            showToast('התירוץ נוסף והוחתם! 💥');
+        }
+
+        /* =========================================================
+           מסך 3: תוצאות וקונפטי
+        ========================================================= */
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('tabBoard').disabled = false;
+
+            const finalSeconds = Math.max(1, Math.floor((Date.now() - startTimeMs) / 1000));
+
+            const ranking = state.players.map(p => {
+                const guessSec = p.min * 60 + p.sec;
+                const diff = Math.abs(finalSeconds - guessSec);
+                return {
+                    id: p.id,
+                    name: p.name,
+                    avatar: p.avatar || '🙂',
+                    guessSec,
+                    diff
+                };
+            }).sort((a, b) => a.diff - b.diff);
+
+            const minDiff = ranking[0].diff;
+            const winners = ranking.filter(r => r.diff === minDiff);
+
+            currentRoundResult = {
+                id: 'r_' + Date.now(),
+                timestamp: new Date().toISOString(),
+                actualSeconds: finalSeconds,
+                ranking,
+                winnerNames: winners.map(w => w.name),
+                minDiff,
+                excuses: Array.from(selectedExcuses)
+            };
+
+            document.getElementById('viewTimer').classList.add('hidden');
+            document.getElementById('viewResults').classList.remove('hidden');
+
+            playTone('fanfare');
+            renderResults();
+            launchConfetti();
+        }
+
+        function renderResults() {
+            const res = currentRoundResult;
+            const isTie = res.winnerNames.length > 1;
+            document.getElementById('winnerTitle').textContent = isTie
+                ? `תיקו! ${res.winnerNames.join(' ו-')}!`
+                : `${res.winnerNames[0]} מנצח/ת!`;
+            document.getElementById('winnerSubtitle').textContent = `הזמן הסופי של אמא: ${formatMMSS(res.actualSeconds)} (${res.actualSeconds} שניות)`;
+
+            const list = document.getElementById('resultsRanking');
+            list.innerHTML = '';
+
+            res.ranking.forEach((r, idx) => {
+                const isWinner = r.diff === res.minDiff;
+                const medal = isWinner ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+                const el = document.createElement('div');
+                el.className = 'rank-item' + (isWinner ? ' is-winner' : '');
+                el.innerHTML = `
+                    <div class="rank-left">
+                        <div class="rank-pos">${medal}</div>
+                        <div>
+                            <div class="rank-name">${r.avatar} ${escapeHtml(r.name)}</div>
+                            <div class="rank-guess">ניחש/ה: ${formatMMSS(r.guessSec)}</div>
+                        </div>
+                    </div>
+                    <div class="rank-diff">${formatDiffText(r.diff)}</div>
+                `;
+                list.appendChild(el);
+            });
+
+            document.getElementById('resultExcuseCount').textContent = `${res.excuses.length} תירוצים`;
+            const excBox = document.getElementById('resultExcusesList');
+            if (res.excuses.length === 0) {
+                excBox.innerHTML = '<span style="font-size:0.9rem; font-weight:800;">וואו! אמא הגיעה בלי אף תירוץ!</span>';
+            } else {
+                excBox.innerHTML = res.excuses.map(e => `<span class="chip">💥 ${escapeHtml(e)}</span>`).join('');
+            }
+        }
+
+        function saveAndNewRound() {
+            playTone('boing');
+            if (currentRoundResult) {
+                state.history.unshift(currentRoundResult);
+                saveData();
+                currentRoundResult = null;
+                showToast('הסיבוב נשמר בארון הגביעים! 🏆');
+            }
+            document.getElementById('viewResults').classList.add('hidden');
+            document.getElementById('viewSetup').classList.remove('hidden');
+            renderPlayers();
+        }
+
+        /* =========================================================
+           מסך 4: ארון הגביעים והיסטוריה
+        ========================================================= */
+        function renderLeaderboard() {
+            const history = state.history;
+            document.getElementById('totalRoundsBadge').textContent = `${history.length} סיבובים`;
+
+            if (history.length === 0) {
+                document.getElementById('recFastest').textContent = '--:--';
+                document.getElementById('recSlowest').textContent = '--:--';
+                document.getElementById('recBestGuess').textContent = '--';
+            } else {
+                let fastest = Infinity;
+                let slowest = 0;
+                let bestDiff = Infinity;
+                let bestName = '';
+
+                history.forEach(h => {
+                    if (h.actualSeconds < fastest) fastest = h.actualSeconds;
+                    if (h.actualSeconds > slowest) slowest = h.actualSeconds;
+                    h.ranking.forEach(r => {
+                        if (r.diff < bestDiff) {
+                            bestDiff = r.diff;
+                            bestName = r.name;
+                        }
+                    });
+                });
+
+                document.getElementById('recFastest').textContent = formatMMSS(fastest);
+                document.getElementById('recSlowest').textContent = formatMMSS(slowest);
+                document.getElementById('recBestGuess').textContent = `${bestDiff} שנ' (${bestName})`;
+            }
+
+            const statsMap = {};
+            history.forEach(h => {
+                h.ranking.forEach(r => {
+                    if (!statsMap[r.name]) {
+                        statsMap[r.name] = { name: r.name, avatar: r.avatar || '🙂', wins: 0, rounds: 0, totalDiff: 0 };
+                    }
+                    statsMap[r.name].rounds += 1;
+                    statsMap[r.name].totalDiff += r.diff;
+                    if (h.winnerNames.includes(r.name)) {
+                        statsMap[r.name].wins += 1;
+                    }
+                });
+            });
+
+            const sortedStats = Object.values(statsMap).sort((a, b) => {
+                if (b.wins !== a.wins) return b.wins - a.wins;
+                return (a.totalDiff / a.rounds) - (b.totalDiff / b.rounds);
+            });
+
+            const tbody = document.getElementById('leaderboardBody');
+            tbody.innerHTML = '';
+
+            if (sortedStats.length === 0) {
+                document.getElementById('emptyBoardMsg').classList.remove('hidden');
+            } else {
+                document.getElementById('emptyBoardMsg').classList.add('hidden');
+                sortedStats.forEach((s, idx) => {
+                    const avg = Math.round(s.totalDiff / s.rounds);
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td><strong>${idx === 0 ? '👑 ' : ''}${s.avatar} ${escapeHtml(s.name)}</strong></td>
+                        <td class="num-col">${s.wins}</td>
+                        <td class="num-col">${s.rounds}</td>
+                        <td class="num-col">${avg} שנ'</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            const hList = document.getElementById('historyList');
+            hList.innerHTML = '';
+            if (history.length === 0) {
+                document.getElementById('emptyHistoryMsg').classList.remove('hidden');
+            } else {
+                document.getElementById('emptyHistoryMsg').classList.add('hidden');
+                history.forEach(h => {
+                    const d = new Date(h.timestamp);
+                    const dateStr = d.toLocaleDateString('he-IL') + ' • ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+                    const div = document.createElement('div');
+                    div.className = 'history-item';
+                    div.innerHTML = `
+                        <div class="history-top">
+                            <span>${dateStr}</span>
+                            <span>זמן אמא: <strong>${formatMMSS(h.actualSeconds)}</strong></span>
+                        </div>
+                        <div class="history-main">
+                            <span>🏆 ${escapeHtml(h.winnerNames.join(' ו-'))}</span>
+                            <span style="font-size:0.82rem; color:var(--red)">${formatDiffText(h.minDiff)}</span>
+                        </div>
+                        ${h.excuses && h.excuses.length > 0 ? `<div class="chip-list">${h.excuses.map(e => `<span class="chip">${escapeHtml(e)}</span>`).join('')}</div>` : '<span style="font-size:0.82rem; font-weight:700;">ללא תירוצים</span>'}
+                    `;
+                    hList.appendChild(div);
+                });
+            }
+        }
+
+        /* =========================================================
+           איפוס מאובטח בשני שלבים
+        ========================================================= */
+        function openResetModal() {
+            playTone('boing');
+            resetStep = 1;
+            document.getElementById('resetModalTitle').textContent = 'לאפס הכל?';
+            document.getElementById('resetModalText').textContent = 'פעולה זו תמחק את ארון הגביעים, השיאים וכל היסטוריית הסיבובים.';
+            document.getElementById('resetConfirmBtn').textContent = 'כן, להמשיך';
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+            resetStep = 0;
+        }
+
+        function handleResetConfirm() {
+            if (resetStep === 1) {
+                playTone('boing');
+                resetStep = 2;
+                document.getElementById('resetModalTitle').textContent = 'בטוחים בטוחים?';
+                document.getElementById('resetModalText').textContent = 'אין דרך לשחזר את הגביעים והשיאים לאחר המחיקה!';
+                document.getElementById('resetConfirmBtn').textContent = 'מחק הכל!';
+            } else {
+                playTone('stamp');
+                state.history = [];
+                state.customExcuses = [];
+                saveData();
+                closeResetModal();
+                renderLeaderboard();
+                showToast('כל הנתונים אופסו!');
+            }
+        }
+
+        /* =========================================================
+           קונפטי + כוכבי קומיקס מעופפים (Canvas פנימי)
+        ========================================================= */
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#FFD93D', '#FF5D5D', '#4D96FF', '#6BCB77', '#C084FC', '#FF9F1C'];
+            const pieces = Array.from({ length: 85 }, (_, i) => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 140,
+                size: 8 + Math.random() * 8,
+                color: colors[i % colors.length],
+                isStar: i % 4 === 0,
+                vx: (Math.random() - 0.5) * 4.5,
+                vy: 3 + Math.random() * 4.5,
+                rot: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 10
+            }));
+
+            let frames = 0;
+            function drawStar(cx, cy, r) {
+                ctx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    ctx.lineTo(Math.cos(((18 + i * 72) * Math.PI) / 180) * r + cx, -Math.sin(((18 + i * 72) * Math.PI) / 180) * r + cy);
+                    ctx.lineTo(Math.cos(((54 + i * 72) * Math.PI) / 180) * (r / 2.2) + cx, -Math.sin(((54 + i * 72) * Math.PI) / 180) * (r / 2.2) + cy);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#111';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+
+            function frame() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vRot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    if (p.isStar) {
+                        drawStar(0, 0, p.size);
+                    } else {
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+                        ctx.strokeStyle = '#111';
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+                    }
+                    ctx.restore();
+                });
+                frames++;
+                if (frames < 150) {
+                    requestAnimationFrame(frame);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        window.onload = function () {
+            loadData();
+            renderPlayers();
+        };
+    </script>
+
+</body></html>

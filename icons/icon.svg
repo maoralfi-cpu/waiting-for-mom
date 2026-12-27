@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FFE66D"/>
+      <stop offset="100%" stop-color="#FFD93D"/>
+    </radialGradient>
+  </defs>
+  <!-- Background (safe for maskable & rounded icons) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Subtle comic dots -->
+  <g fill="#F4B400" opacity="0.35">
+    <circle cx="68" cy="76" r="10"/><circle cx="118" cy="76" r="10"/><circle cx="394" cy="76" r="10"/><circle cx="444" cy="76" r="10"/>
+    <circle cx="68" cy="436" r="10"/><circle cx="444" cy="436" r="10"/>
+  </g>
+  <!-- Road -->
+  <rect x="52" y="378" width="408" height="28" rx="14" fill="#334155" stroke="#111111" stroke-width="10"/>
+  <line x1="88" y1="392" x2="176" y2="392" stroke="#FFD93D" stroke-width="8" stroke-linecap="round"/>
+  <line x1="216" y1="392" x2="304" y2="392" stroke="#FFD93D" stroke-width="8" stroke-linecap="round"/>
+  <line x1="344" y1="392" x2="424" y2="392" stroke="#FFD93D" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Stopwatch badge top-right -->
+  <g transform="translate(332, 74)">
+    <rect x="34" y="0" width="32" height="16" rx="6" fill="#4D96FF" stroke="#111111" stroke-width="8"/>
+    <circle cx="50" cy="64" r="52" fill="#FFFFFF" stroke="#111111" stroke-width="10"/>
+    <circle cx="50" cy="64" r="38" fill="#E8F6FF"/>
+    <line x1="50" y1="64" x2="50" y2="34" stroke="#FF5D5D" stroke-width="9" stroke-linecap="round"/>
+    <line x1="50" y1="64" x2="73" y2="75" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="50" cy="64" r="7" fill="#111111"/>
+  </g>
+
+  <!-- Exhaust puffs -->
+  <circle cx="422" cy="340" r="15" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+  <circle cx="448" cy="318" r="19" fill="#FFFFFF" stroke="#111111" stroke-width="7"/>
+
+  <!-- Comic Family Car -->
+  <g transform="translate(0, 10)">
+    <!-- Roof -->
+    <path d="M136,246 L176,166 L326,166 L366,246 Z" fill="#4D96FF" stroke="#111111" stroke-width="12" stroke-linejoin="round"/>
+    <!-- Windows -->
+    <path d="M156,240 L186,184 L248,184 L248,240 Z" fill="#E0F4FF" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M266,240 L266,184 L318,184 L348,240 Z" fill="#E0F4FF" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>
+    <!-- Happy silhouettes inside windows -->
+    <circle cx="212" cy="218" r="16" fill="#FFD93D" stroke="#111111" stroke-width="6"/>
+    <circle cx="294" cy="221" r="14" fill="#FFD93D" stroke="#111111" stroke-width="6"/>
+    <!-- Car Body -->
+    <rect x="78" y="242" width="332" height="96" rx="34" fill="#FF5D5D" stroke="#111111" stroke-width="12"/>
+    <!-- Racing stripe -->
+    <rect x="94" y="282" width="300" height="18" rx="9" fill="#FFD93D" stroke="#111111" stroke-width="7"/>
+    <!-- Headlight -->
+    <circle cx="100" cy="291" r="16" fill="#FFFBEB" stroke="#111111" stroke-width="7"/>
+    <!-- Wheels -->
+    <circle cx="158" cy="340" r="36" fill="#1E293B" stroke="#111111" stroke-width="11"/>
+    <circle cx="158" cy="340" r="14" fill="#E2E8F0" stroke="#111111" stroke-width="6"/>
+    <circle cx="332" cy="340" r="36" fill="#1E293B" stroke="#111111" stroke-width="11"/>
+    <circle cx="332" cy="340" r="14" fill="#E2E8F0" stroke="#111111" stroke-width="6"/>
+  </g>
+</svg>
