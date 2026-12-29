@@ -337,6 +337,7 @@
         }
 
         .time-controls {
+            direction: ltr;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -344,6 +345,7 @@
         }
 
         .time-group {
+            direction: rtl;
             display: flex;
             align-items: center;
             gap: 4px;
@@ -493,8 +495,49 @@
             font-variant-numeric: tabular-nums;
             line-height: 1;
             color: var(--white);
-            -webkit-text-stroke: 2.5px var(--ink);
-            text-shadow: 4px 4px 0 var(--ink);
+            direction: ltr;
+            unicode-bidi: isolate;
+            -webkit-text-stroke: 0;
+            text-shadow: 2.5px 0px 0 var(--ink),
+                2.41px 0.65px 0 var(--ink),
+                2.17px 1.25px 0 var(--ink),
+                1.77px 1.77px 0 var(--ink),
+                1.25px 2.17px 0 var(--ink),
+                0.65px 2.41px 0 var(--ink),
+                0px 2.5px 0 var(--ink),
+                -0.65px 2.41px 0 var(--ink),
+                -1.25px 2.17px 0 var(--ink),
+                -1.77px 1.77px 0 var(--ink),
+                -2.17px 1.25px 0 var(--ink),
+                -2.41px 0.65px 0 var(--ink),
+                -2.5px 0px 0 var(--ink),
+                -2.41px -0.65px 0 var(--ink),
+                -2.17px -1.25px 0 var(--ink),
+                -1.77px -1.77px 0 var(--ink),
+                -1.25px -2.17px 0 var(--ink),
+                -0.65px -2.41px 0 var(--ink),
+                0px -2.5px 0 var(--ink),
+                0.65px -2.41px 0 var(--ink),
+                1.25px -2.17px 0 var(--ink),
+                1.77px -1.77px 0 var(--ink),
+                2.17px -1.25px 0 var(--ink),
+                2.41px -0.65px 0 var(--ink),
+                1.25px 0px 0 var(--ink),
+                1.08px 0.62px 0 var(--ink),
+                0.63px 1.08px 0 var(--ink),
+                0px 1.25px 0 var(--ink),
+                -0.62px 1.08px 0 var(--ink),
+                -1.08px 0.62px 0 var(--ink),
+                -1.25px 0px 0 var(--ink),
+                -1.08px -0.62px 0 var(--ink),
+                -0.63px -1.08px 0 var(--ink),
+                0px -1.25px 0 var(--ink),
+                0.63px -1.08px 0 var(--ink),
+                1.08px -0.63px 0 var(--ink),
+                4px 4px 0 var(--ink),
+                6px 4px 0 var(--ink),
+                4px 6px 0 var(--ink),
+                5.5px 5.5px 0 var(--ink);
             margin: 6px 0 12px;
         }
 
@@ -999,6 +1042,132 @@
         .modal-box h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 8px; }
         .modal-box p { font-size: 0.95rem; font-weight: 700; margin-bottom: 18px; }
         .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        /* עיצוב הרכב */
+        .hero-car-wrap + .garage-open {
+            display: flex;
+            margin: 6px auto 4px;
+        }
+        .garage-open {
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 40px;
+            padding: 5px 18px;
+            background: var(--cream);
+            color: var(--ink);
+            border: 3px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 2px 3px 0 var(--ink);
+            font: inherit;
+            font-size: 0.95rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .garage-open:active { transform: translate(2px, 2px); box-shadow: none; }
+        html.garage-lock { overflow: hidden; }
+        .garage-dialog {
+            width: min(100%, 520px);
+            max-width: 100%;
+            max-height: 94dvh;
+            max-height: calc(100dvh - 8px);
+            margin: auto auto 0;
+            padding: 14px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+            border: 3.5px solid var(--ink);
+            border-bottom: 0;
+            border-radius: 22px 22px 0 0;
+            background: var(--cream);
+            color: var(--ink);
+            box-shadow: 0 -5px 20px rgba(0,0,0,.2);
+            overflow: hidden;
+        }
+        .garage-dialog[open] { display: flex; flex-direction: column; gap: 10px; }
+        .garage-dialog::backdrop { background: rgba(17,17,17,.65); }
+        .garage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .garage-head h2 { font-size: 1.3rem; font-weight: 900; }
+        .garage-close {
+            width: 42px; height: 42px; border: 2.5px solid var(--ink);
+            border-radius: 12px; background: var(--white); color: var(--ink);
+            font-size: 1.1rem; font-weight: 900; cursor: pointer;
+        }
+        .garage-preview {
+            display: block; width: 100%; max-width: none; height: 190px;
+            background: var(--yellow); border: 3px solid var(--ink);
+            border-radius: 16px; overflow: hidden; flex-shrink: 0;
+            padding: 4px;
+        }
+        .garage-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .garage-tabs button {
+            min-height: 44px; border: 2.5px solid var(--ink); border-radius: 12px;
+            background: var(--white); color: var(--ink); font: inherit;
+            font-weight: 900; cursor: pointer;
+        }
+        .garage-tabs button[aria-selected="true"] { background: var(--blue); box-shadow: 2px 2px 0 var(--ink); }
+        .garage-content { overflow-y: auto; min-height: 0; overscroll-behavior: contain; padding: 3px 3px 6px; }
+        .garage-content [hidden] { display: none !important; }
+        .garage-content h3 { font-size: 1rem; margin: 8px 0 10px; font-weight: 900; }
+        .garage-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .garage-option {
+            border: 2.5px solid var(--ink); border-radius: 14px;
+            background: var(--white); color: var(--ink); font: inherit;
+            font-weight: 800; cursor: pointer; padding: 8px;
+            min-height: 52px;
+        }
+        .garage-option[aria-pressed="true"] { background: #DDF8E1; box-shadow: inset 0 0 0 2px var(--ink), 2px 2px 0 var(--ink); }
+        .garage-type { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .garage-thumb { display: block; width: 100%; height: 57px; }
+        .garage-thumb .car-body-group, .garage-thumb .exhaust-puff { animation: none; }
+        .garage-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+        .garage-swatch {
+            width: 100%; max-width: 52px; aspect-ratio: 1; justify-self: center;
+            border: 2.5px solid var(--ink); border-radius: 50%; cursor: pointer;
+            color: var(--ink); padding: 0;
+        }
+        .garage-swatch[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+        .garage-swatch[aria-pressed="true"]::after {
+            content: "✓"; display: block; width: 23px; height: 23px; line-height: 21px;
+            margin: auto; border-radius: 50%; background: white; color: #111;
+            border: 1.5px solid #111; font-weight: 900;
+        }
+        .garage-hint { font-size: .88rem; margin-bottom: 10px; font-weight: 700; }
+        .garage-accs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        .garage-acc { display: flex; align-items: center; gap: 6px; text-align: right; font-size: .92rem; min-height: 58px; }
+        .garage-acc-icon { font-size: 1.25rem; flex-shrink: 0; }
+        .garage-check {
+            margin-right: auto; width: 21px; height: 21px; flex-shrink: 0;
+            border: 2px solid var(--ink); border-radius: 5px; background: #fff;
+            font-size: .85rem; line-height: 17px; text-align: center;
+        }
+        .garage-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 2px; }
+        .garage-footer button {
+            min-height: 46px; border: 3px solid var(--ink); border-radius: 13px;
+            font: inherit; font-weight: 900; cursor: pointer;
+            box-shadow: 2px 3px 0 var(--ink);
+        }
+        .garage-reset { background: var(--white); color: var(--ink); font-size: .9rem !important; }
+        .garage-done { background: var(--green); color: var(--ink); }
+        .garage-dialog button:focus-visible, .garage-open:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+        @media (min-width: 600px) {
+            .garage-dialog { margin: auto; border-bottom: 3.5px solid var(--ink); border-radius: 22px; }
+        }
+        @media (max-height: 700px) {
+            .garage-preview { height: 130px; }
+        }
+
+        .garage-group + .garage-group { margin-top: 16px; }
+        .garage-group > h3 { margin: 4px 0 8px; }
+        .garage-type { padding: 5px 3px 7px; font-size: .82rem; line-height: 1.2; text-align: center; justify-content: center; }
+        .garage-presets { margin: 10px 0 14px; }
+        .garage-presets[hidden] { display: none !important; }
+        .garage-preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+        .garage-preset {
+            display: flex; align-items: center; gap: 8px; min-height: 44px;
+            padding: 6px 9px; border: 2.5px solid var(--ink); border-radius: 12px;
+            background: white; color: var(--ink); font: inherit; font-size: .88rem;
+            font-weight: 800; cursor: pointer; text-align: right;
+        }
+        .garage-preset[aria-pressed="true"] { background: #DDF8E1; box-shadow: inset 0 0 0 2px var(--ink); }
+        .garage-preset-chip { width: 25px; height: 25px; flex-shrink: 0; border: 2px solid var(--ink); border-radius: 50%; }
     </style>
 </head>
 <body>
@@ -1011,7 +1180,7 @@
                 <div class="hero-title-wrap">
                     <span class="comic-sticker">משחק משפחתי באוטו!</span>
                     <h1 class="hero-title">מתי אמא מגיעה לאוטו?</h1>
-                    <p class="hero-sub">כולם כבר חגורים... עובד 100% אופליין! <span style="display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:rgba(17,17,17,0.1);font-size:0.75rem;font-weight:700;letter-spacing:0.02em;">v1.0</span></p>
+                    <p class="hero-sub">כולם כבר חגורים... עובד 100% אופליין! <span style="display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:rgba(17,17,17,0.1);font-size:0.75rem;font-weight:700;letter-spacing:0.02em;">v1.1</span></p>
                 </div>
                 <button id="soundToggle" class="sound-btn" title="השתק / הפעל צלילים" aria-label="השתק או הפעל צלילים">🔊</button>
             </div>
@@ -1096,7 +1265,7 @@
         <section id="viewTimer" class="hidden">
             <div class="card timer-board">
                 <span class="timer-pill">⏱️ הזמן מאז שכולם באוטו</span>
-                <div id="timerDisplay" class="timer-display">00:00</div>
+                <div id="timerDisplay" class="timer-display" dir="ltr">00:00</div>
 
                 <!-- סצנת דרך מצוירת -->
                 <div class="road-scene">
@@ -1401,7 +1570,7 @@
             const s = Math.max(0, Math.round(totalSec));
             const m = Math.floor(s / 60);
             const r = s % 60;
-            return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+            return '\u2066' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0') + '\u2069';
         }
 
         function formatDiffText(diffSec) {
@@ -1470,7 +1639,7 @@
                         />
                         <button class="del-btn" title="מחק שחקן" onclick="removePlayer(${idx})" ${state.players.length <= 2 ? 'style="opacity:0.4"' : ''}>✖</button>
                     </div>
-                    <div class="time-controls">
+                    <div class="time-controls" dir="ltr">
                         <div class="time-group">
                             <button class="step-btn" onclick="stepTime(${idx}, 'min', -1)" aria-label="הורד דקה">−</button>
                             <div class="time-val">
@@ -1980,4 +2149,521 @@
         };
     </script>
 
+
+    <script>
+    (function () {
+        const KEY = 'momCarGameGarage_v1';
+        const hero = document.querySelector('.hero-car-wrap .car-svg');
+        if (!hero) return;
+        const original = hero.innerHTML;
+
+        const COLORS = [
+            ['#FF5D5D', 'אדום'], ['#4D96FF', 'כחול'], ['#6BCB77', 'ירוק'],
+            ['#C084FC', 'סגול'], ['#FF9F1C', 'כתום'], ['#FF7EB6', 'ורוד'],
+            ['#2DD4BF', 'טורקיז'], ['#FFF8E7', 'לבן'], ['#475569', 'אפור'],
+            ['#A3E635', 'ליים']
+        ];
+        const VEHICLES = [
+            { id: 'sedan', name: 'מכונית משפחתית', front: 58, rear: 240, roofL: 118, roofR: 205, roofY: 22, wheels: [102, 198] },
+            { id: 'suv', name: 'ג׳יפ', front: 50, rear: 246, roofL: 99, roofR: 230, roofY: 16, wheels: [94, 207] },
+            { id: 'van', name: 'מיניוואן', front: 46, rear: 250, roofL: 111, roofR: 235, roofY: 17, wheels: [91, 211] },
+            { id: 'pickup', name: 'טנדר', front: 48, rear: 248, roofL: 91, roofR: 174, roofY: 21, wheels: [91, 211] },
+            { id: 'beetle', name: 'חיפושית', front: 62, rear: 234, roofL: 119, roofR: 181, roofY: 23, wheels: [105, 193] }
+        ];
+        const ACCS = [
+            ['box', '🧳', 'ארגז גג'],
+            ['surf', '🏄', 'גלשן'],
+            ['bike', '🚲', 'אופניים'],
+            ['spoiler', '🏁', 'ספוילר'],
+            ['flag', '🚩', 'דגל'],
+            ['stripes', '⚡', 'פסי מרוץ'],
+            ['offroad', '🛞', 'גלגלי שטח']
+        ];
+        const ALLOWED_COLORS = COLORS.map(c => c[0]);
+
+        const GROUPS = [['normal', 'רגילים'], ['electric', 'חשמליים'], ['funny', 'מגוחכים']];
+        const EXTRA_VEHICLES = [
+            { id:'atto', group:'electric', name:'BYD Atto 3', front:51, rear:244, roofL:119, roofR:211, roofY:21, wheels:[93,207],
+              presets:[
+                {name:'Surf Blue', label:'כחול גלים', body:'#3E9BC5', accent:'#263544'},
+                {name:'Ski White', label:'לבן שלג', body:'#F1F2EE', accent:'#263544'},
+                {name:'Boulder Grey', label:'אפור סלע', body:'#8A8D8F', accent:'#263544'},
+                {name:'Parkour Red', label:'אדום', body:'#B8323C', accent:'#263544'}
+              ] },
+            { id:'ora', group:'electric', name:'ORA 03', front:64, rear:230, roofL:110, roofR:190, roofY:20, wheels:[101,197],
+              presets:[
+                {name:'Mint Green', label:'ירוק מנטה', body:'#A7DCC5', accent:'#F1F2EE'},
+                {name:'Peach Pink', label:'ורוד פסטל', body:'#F5B8C4', accent:'#F1F2EE'},
+                {name:'Cotton White', label:'לבן וגג שחור', body:'#F1F2EE', accent:'#263544'},
+                {name:'Aurora Green', label:'ירוק זית בהיר', body:'#C5D6A1', accent:'#263544'}
+              ] },
+            { id:'bathtub', group:'funny', name:'אמבטיה על גלגלים', front:57, rear:240, roofL:109, roofR:189, roofY:20, wheels:[98,201], defaults:['#FFF8E7','#4D96FF'] },
+            { id:'banana', group:'funny', name:'מכונית בננה', front:45, rear:253, roofL:105, roofR:194, roofY:25, wheels:[99,202], defaults:['#FFD93D','#6BCB77'] },
+            { id:'cart', group:'funny', name:'עגלת קניות', front:55, rear:237, roofL:105, roofR:193, roofY:19, wheels:[91,202], defaults:['#C084FC','#FF5D5D'] },
+            { id:'rocket', group:'funny', name:'טיל משפחתי', front:42, rear:237, roofL:116, roofR:199, roofY:25, wheels:[105,198], defaults:['#FFF8E7','#FF5D5D'] },
+            { id:'icecream', group:'funny', name:'משאית גלידה', front:47, rear:246, roofL:111, roofR:216, roofY:20, wheels:[90,208], defaults:['#FF7EB6','#2DD4BF'] },
+            { id:'bus', group:'funny', name:'אוטובוס בית ספר', front:44, rear:248, roofL:83, roofR:237, roofY:15, wheels:[87,211], defaults:['#FF9F1C','#FFD93D'] },
+            { id:'shoe', group:'funny', name:'נעל ענקית', front:46, rear:242, roofL:156, roofR:221, roofY:12, wheels:[91,201], defaults:['#4D96FF','#FF5D5D'] },
+            { id:'ufo', group:'funny', name:'צלחת מעופפת', front:43, rear:254, roofL:124, roofR:177, roofY:16, wheels:[103,198], defaults:['#6BCB77','#C084FC'] }
+        ];
+        VEHICLES.push(...EXTRA_VEHICLES);
+        for (const v of EXTRA_VEHICLES) {
+            const palette = [];
+            (v.presets || []).forEach(p => palette.push([p.body,p.label],[p.accent,'צבע גג']));
+            if (v.defaults) palette.push([v.defaults[0],'צבע מקורי'],[v.defaults[1],'צבע גג']);
+            palette.forEach(c => { if (!ALLOWED_COLORS.includes(c[0])) ALLOWED_COLORS.push(c[0]); });
+        }
+
+        function specialVehicle(v, b, a) {
+            const crew = (xs, y, size) => xs.map((x,i) => person(x,y,['👨','👧','👦','🧒'][i % 4],size || 17)).join('');
+            const win = (x,y,w,h,rx) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx || 4)+'" fill="#E0F4FF"'+S+'/>';
+            const circ = (x,y,r,fill,sw) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#111" stroke-width="'+(sw || 2.5)+'"/>';
+            switch (v.id) {
+                case 'atto':
+                    return path('M79,53 L105,28 Q115,21 130,21 H208 Q224,21 232,36 L241,56 Z',a,4) +
+                        path('M89,47 L111,28 H157 V47 Z','#E0F4FF') +
+                        path('M164,28 H207 Q217,28 224,39 L228,46 H164 Z','#E0F4FF') +
+                        crew([135,181,208],40,16) +
+                        path('M51,78 V58 Q52,49 66,47 L91,43 H229 Q244,43 244,55 V79 Q243,85 232,85 H61 Q52,85 51,78 Z',b,4) +
+                        path('M72,80 H113 M175,80 H224','none',5).replaceAll('#111','#334155') +
+                        path('M160,49 V80 M119,53 Q177,49 235,51','none',1.8) +
+                        path('M153,54 H158','none',2) +
+                        '<rect x="53" y="51" width="29" height="7" rx="3" fill="#FFF8E7" stroke="#111" stroke-width="2"/>' +
+                        path('M136,66 L129,74 H136 L133,80 L143,70 H137 Z','#FFD93D',1.5) +
+                        path('M232,51 H243 V60 H232 Z','#FF5D5D',2);
+                case 'ora':
+                    return path('M76,56 Q83,33 101,24 Q112,19 132,20 H181 Q207,20 218,36 Q228,49 226,62 Z',a,4) +
+                        path('M85,48 Q94,31 108,27 H144 V48 Z','#E0F4FF') +
+                        path('M151,27 H181 Q202,27 211,39 Q216,48 205,48 H151 Z','#E0F4FF') +
+                        crew([128,169,193],40,16) +
+                        path('M64,76 Q60,58 74,49 Q85,43 108,44 H207 Q228,44 230,59 L229,77 Q227,85 214,85 H77 Q65,85 64,76 Z',b,4) +
+                        path('M148,48 V81 M111,55 Q151,49 215,54','none',1.8) +
+                        circ(75,57,10,'#FFF8E7',3) + circ(75,57,5,'#FFFFFF',1.5) +
+                        circ(220,57,5,'#FF5D5D',2);
+                case 'bathtub':
+                    return path('M215,51 V25 Q215,15 204,15 Q194,15 194,24','none',5) +
+                        crew([117,147,177],44,21) +
+                        circ(92,42,7,'#FFFFFF',2) + circ(101,31,4,'#FFFFFF',2) + circ(83,29,3,'#FFFFFF',1.5) +
+                        path('M88,80 L82,92 H96 M207,80 L215,92 H201',a,3) +
+                        path('M62,49 H236 L227,77 Q222,87 207,87 H89 Q74,87 69,76 Z',b,4) +
+                        '<rect x="55" y="44" width="187" height="11" rx="5.5" fill="'+a+'"'+S+'/>' +
+                        path('M83,65 Q86,76 101,77','none',2.5);
+                case 'banana':
+                    return path('M105,58 Q113,22 133,30 Q143,48 151,59 M183,59 Q197,19 215,31 Q211,52 195,64','#FFF3A3',3) +
+                        crew([116,147,178],59,21) +
+                        path('M43,39 Q49,32 55,41 Q79,66 145,65 Q211,64 245,34 L250,26 L257,30 L253,42 Q239,78 193,87 Q126,96 76,78 Q51,67 43,39 Z',b,4) +
+                        path('M65,60 Q105,81 151,78 Q204,77 237,51','none',2) +
+                        path('M43,39 L49,34 L55,41 M249,35 L250,26 L257,30 L254,40',a,3);
+                case 'cart':
+                    return path('M229,32 L242,24 H256','none',5) +
+                        path('M65,34 H235 L222,77 H79 Z','#E0F4FF',3) +
+                        path('M57,31 H235 L222,78 H78 Z',b,0.1) .replace('<path ', '<path fill-opacity="0.18" ') +
+                        '<path d="M57,31 H235 L222,78 H78 Z M63,47 H231 M70,63 H227 M98,31 L105,78 M139,31 L140,78 M181,31 L177,78 M216,31 L208,78 M78,78 L72,87 H229" fill="none" stroke="#111" stroke-width="5.5" stroke-linejoin="round"/>' +
+                        '<path d="M57,31 H235 L222,78 H78 Z M63,47 H231 M70,63 H227 M98,31 L105,78 M139,31 L140,78 M181,31 L177,78 M216,31 L208,78" fill="none" stroke="'+b+'" stroke-width="2.5" stroke-linejoin="round"/>' +
+                        path('M241,23 H257',a,6) + crew([116,147,179],43,20);
+                case 'rocket':
+                    return path('M235,49 Q268,47 258,60 Q276,68 256,75 Q264,84 235,79 Z','#FF9F1C',2.5) +
+                        path('M195,34 L224,12 Q233,12 231,25 L227,48 M195,80 L223,93 L234,89 L229,67 Z',a,3.5) +
+                        path('M42,64 Q64,30 111,25 H211 Q234,27 238,45 V77 Q234,86 211,87 H110 Q65,85 42,64 Z',b,4) +
+                        path('M42,64 Q59,38 83,31 Q72,62 83,82 Q58,80 42,64 Z',a,3.5) +
+                        win(96,34,111,29,13) + crew([117,150,184],60,18) +
+                        path('M96,73 H219','none',2);
+                case 'icecream':
+                    return path('M48,84 V57 L56,44 L78,40 L89,20 H237 Q246,20 246,29 V84 Z',b,4) +
+                        path('M71,46 L91,27 H115 V46 Z','#E0F4FF') +
+                        win(130,35,99,29,3) +
+                        crew([103],41,15) + person(151,61,'👧',18)+person(180,61,'👦',18)+person(209,61,'🧒',18) +
+                        path('M123,29 H240 V38 Q233,44 226,38 Q219,44 212,38 Q205,44 198,38 Q191,44 184,38 Q177,44 170,38 Q163,44 156,38 Q149,44 142,38 Q135,44 128,38 Q124,41 123,36 Z',a,2.5) +
+                        path('M127,66 H234','none',4) +
+                        path('M74,76 H116 M139,78 H222','none',2) +
+                        '<g transform="translate(181,20)"><path d="M-9,-9 L0,5 L9,-9 Z" fill="#D6A46A"'+S+'/><path d="M-11,-9 Q-14,-17 -6,-20 Q-3,-29 5,-23 Q15,-22 12,-9 Z" fill="#FFF8E7"'+S+'/></g>';
+                case 'bus':
+                    return path('M44,84 V57 Q44,48 54,47 H73 V23 Q73,15 83,15 H239 Q248,15 248,24 V84 Z',b,4) +
+                        path('M75,23 Q75,16 84,16 H238 Q246,16 246,24 Z',a,3) +
+                        path('M57,46 L77,28 H101 V46 Z','#E0F4FF') +
+                        [108,142,176,210].map((x,i)=>win(x,27,28,27,3)+person(x+14,52,['👧','👦','🧒','👧'][i],17)).join('') +
+                        path('M48,65 H245 M48,74 H245','none',3) +
+                        path('M103,57 V83','none',2) + circ(52,56,4,'#FFF8E7',2);
+                case 'shoe':
+                    return crew([156,181,207],36,20) +
+                        path('M47,77 Q45,63 63,59 Q99,54 117,43 L131,29 Q139,25 147,36 L153,30 H184 H222 Q234,29 236,42 L242,77 Z',b,4) +
+                        path('M46,75 H243 Q248,88 234,89 H54 Q44,88 46,75 Z','#FFF8E7',3.5) +
+                        path('M119,43 L130,51 M129,35 L141,44 M139,29 L151,38','none',3.5) +
+                        path('M104,66 Q151,43 145,68 Q177,65 215,46 Q194,74 139,72 Z',a,2.5) +
+                        path('M47,75 Q50,61 66,60 Q83,62 85,75',a,3);
+                case 'ufo':
+                    return path('M105,77 L96,86 M194,77 L203,86','none',4) +
+                        path('M91,53 Q91,16 149,16 Q208,16 209,53 Z','#E0F4FF',4) +
+                        crew([119,149,180],45,20) +
+                        path('M43,61 Q70,46 148,46 Q228,46 255,61 Q229,79 148,81 Q69,79 43,61 Z',b,4) +
+                        path('M112,80 Q148,94 187,80 Z',a,3) +
+                        [69,108,148,188,228].map(x=>circ(x,62,4.5,x===148?'#FFD93D':'#FFF8E7',2)).join('');
+            }
+            return '';
+        }
+
+        const defaults = () => ({ type: 'sedan', body: '#FF5D5D', accent: '#4D96FF', accessories: [] });
+        let cfg = defaults();
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+            if (saved && typeof saved === 'object') {
+                if (VEHICLES.some(v => v.id === saved.type)) cfg.type = saved.type;
+                if (ALLOWED_COLORS.includes(saved.body)) cfg.body = saved.body;
+                if (ALLOWED_COLORS.includes(saved.accent)) cfg.accent = saved.accent;
+                if (Array.isArray(saved.accessories)) {
+                    cfg.accessories = ACCS.map(a => a[0]).filter(id => saved.accessories.includes(id));
+                }
+            }
+        } catch (e) {}
+
+        function persist() {
+            try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
+        }
+        function isDefault(c) {
+            const d = defaults();
+            return c.type === d.type && c.body === d.body && c.accent === d.accent && !c.accessories.length;
+        }
+
+        const S = ' stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+        function path(d, fill, sw) {
+            return '<path d="' + d + '" fill="' + fill + '" stroke="#111" stroke-width="' + (sw || 3) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+        }
+        function person(x, y, emoji, size) {
+            return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 17) + '" text-anchor="middle">' + emoji + '</text>';
+        }
+        // Accessory drawings use local coordinates: centered at x=0, base at y=0.
+        function roofItem(id, c) {
+            if (id === 'box') {
+                return '<g data-accessory="box">' +
+                    path('M-27,0 V-3 M27,0 V-3', 'none') +
+                    path('M-40,-3 Q-42,-17 -29,-20 H30 Q43,-18 43,-3 Z', '#C084FC') +
+                    path('M-35,-9 H37', 'none', 2.5) +
+                    '<rect x="-5" y="-13" width="10" height="7" rx="2" fill="#FFD93D"' + S + '/></g>';
+            }
+            if (id === 'surf') {
+                return '<g data-accessory="surf">' +
+                    path('M-26,0 V-4 M26,0 V-4', 'none') +
+                    path('M-55,-9 Q-43,-18 0,-16 Q43,-16 57,-9 Q42,-2 0,-3 Q-43,-2 -55,-9 Z', '#2DD4BF') +
+                    path('M-42,-9 H43', 'none', 2) +
+                    path('M-10,-16 L-4,-3 M3,-16 L9,-3', 'none', 3) + '</g>';
+            }
+            return '<g data-accessory="bike">' +
+                '<circle cx="-20" cy="-11" r="10" fill="#E0F4FF"' + S + '/>' +
+                '<circle cx="20" cy="-11" r="10" fill="#E0F4FF"' + S + '/>' +
+                path('M-20,-11 L-8,-27 L2,-11 Z M-8,-27 H13 L20,-11 M13,-27 L2,-11 M13,-27 L11,-33 H17 M-8,-27 L-10,-31 M-15,-31 H-5', 'none', 5) +
+                '<path d="M-20,-11 L-8,-27 L2,-11 Z M-8,-27 H13 L20,-11 M13,-27 L2,-11" fill="none" stroke="#FF9F1C" stroke-width="2.2" stroke-linejoin="round"/></g>';
+        }
+
+        function draw(c, forPreview) {
+            if (isDefault(c) && !forPreview) return { html: original, top: 0 };
+            const v = VEHICLES.find(x => x.id === c.type) || VEHICLES[0];
+            const b = c.body, a = c.accent;
+            const has = id => c.accessories.includes(id);
+            let back = '', body = '', frontLayer = '';
+
+            if (v.id === 'sedan') {
+                body =
+                    path('M98,52 L118,22 L205,22 L226,52 Z', a, 4) +
+                    path('M108,50 L122,29 L160,29 L160,50 Z', '#E0F4FF') +
+                    path('M167,50 L167,29 L200,29 L216,50 Z', '#E0F4FF') +
+                    '<text x="130" y="48" font-size="18">👨</text><text x="172" y="48" font-size="17">👧</text><text x="190" y="48" font-size="17">👦</text>' +
+                    '<rect x="58" y="49" width="182" height="36" rx="14" fill="' + b + '" stroke="#111" stroke-width="4"/>';
+            } else if (v.id === 'suv') {
+                body =
+                    path('M84,53 L99,16 H230 Q237,16 238,25 L242,53 Z', a, 4) +
+                    path('M94,48 L105,23 H137 V48 Z', '#E0F4FF') +
+                    path('M144,23 H187 V48 H144 Z', '#E0F4FF') +
+                    path('M194,23 H229 L232,48 H194 Z', '#E0F4FF') +
+                    person(120, 41, '👨') + person(165, 41, '👧') + person(212, 41, '👦') +
+                    path('M50,82 V55 Q50,46 61,45 H90 H235 Q246,45 246,55 V84 Z', b, 4);
+            } else if (v.id === 'van') {
+                body =
+                    path('M65,56 Q79,36 101,20 Q107,17 117,17 H234 Q244,17 246,29 L250,58 Z', a, 4) +
+                    path('M77,49 Q88,33 104,24 H126 V49 Z', '#E0F4FF') +
+                    '<rect x="133" y="24" width="48" height="25" rx="4" fill="#E0F4FF"' + S + '/>' +
+                    '<rect x="188" y="24" width="51" height="25" rx="4" fill="#E0F4FF"' + S + '/>' +
+                    person(111, 41, '👨') + person(157, 41, '👧') + person(213, 41, '👦') +
+                    path('M46,82 V62 Q47,51 62,47 H90 H243 Q250,47 250,56 V85 H46 Z', b, 4);
+            } else {
+                body =
+                    path('M79,60 C78,22 105,23 145,23 C190,23 216,25 222,60 Z', a, 4) +
+                    path('M94,49 Q105,29 143,27 V49 Z', '#E0F4FF') +
+                    path('M150,27 Q187,28 207,49 H150 Z', '#E0F4FF') +
+                    person(126, 43, '👨') + person(164, 43, '👧', 16) + person(183, 43, '👦', 16) +
+                    path('M62,80 Q59,59 81,50 Q107,43 148,46 Q193,43 216,51 Q235,58 234,81 Q233,87 222,87 H74 Q64,87 62,80 Z', b, 4) +
+                    path('M85,80 Q86,60 105,60 Q124,60 125,80 M173,80 Q174,60 193,60 Q212,60 213,80', 'none', 2.5);
+            }
+
+            if (v.id === 'pickup') {
+                body =
+                    path('M76,53 L91,21 H174 L179,53 Z', a, 4) +
+                    path('M86,47 L97,28 H124 V47 Z', '#E0F4FF') +
+                    path('M130,28 H168 L170,47 H130 Z', '#E0F4FF') +
+                    person(108, 42, '👨', 16) + person(140, 42, '👧', 15) + person(158, 42, '👦', 15) +
+                    '<rect x="204" y="35" width="25" height="14" rx="3" fill="#D6A46A"' + S + '/>' +
+                    path('M185,52 V46 H248 V52 Z', a) +
+                    path('M48,83 V56 Q48,46 62,45 H177 V49 H248 V85 H48 Z', b, 4) +
+                    path('M181,49 V83', 'none', 2.5);
+            }
+
+            if (v.group) body = specialVehicle(v, b, a);
+
+            const f = v.front, r = v.rear;
+            let stripes;
+            if (has('stripes')) {
+                const stripe = b === '#FFF8E7' ? '#FF5D5D' : '#FFFFFF';
+                stripes = '<g data-accessory="stripes">' +
+                    '<rect x="' + (f + 20) + '" y="60" width="' + (r - f - 34) + '" height="7" rx="2" fill="' + stripe + '" stroke="#111" stroke-width="1.8"/>' +
+                    '<rect x="' + (f + 20) + '" y="69" width="' + (r - f - 48) + '" height="4" rx="2" fill="' + stripe + '"/>';
+                for (let i = 0; i < 6; i++) {
+                    stripes += '<rect x="' + (r - 72 + i * 7) + '" y="' + (62 + (i % 2) * 2) + '" width="4" height="3" fill="#111"/>';
+                }
+                stripes += '</g>';
+            } else {
+                const lineColor = b === '#FFD93D' ? '#FFFFFF' : '#FFD93D';
+                stripes = '<rect x="' + (f + 8) + '" y="64" width="' + (r - f - 16) + '" height="7" rx="3.5" fill="' + lineColor + '" stroke="#111" stroke-width="2.5"/>';
+            }
+
+            if (v.group && !has('stripes')) stripes = '';
+            else if (v.group && has('stripes')) {
+                // Keep optional racing stripes within the main body of each vehicle.
+                const stripeColor = (b === '#FFF8E7' || b === '#F1F2EE') ? '#FF5D5D' : '#FFFFFF';
+                const sy = v.id === 'banana' ? 73 : 68;
+                stripes = '<g data-accessory="stripes"><rect x="122" y="'+sy+'" width="55" height="5" rx="2" fill="'+stripeColor+'" stroke="#111" stroke-width="1.5"/><rect x="132" y="'+(sy+6)+'" width="40" height="3" rx="1.5" fill="'+stripeColor+'"/></g>';
+            }
+
+            if (v.id === 'icecream' && ['box','bike','surf'].some(has)) {
+                const start = body.indexOf('<g transform="translate(181,20)">');
+                if (start >= 0) body = body.slice(0, start) + body.slice(body.indexOf('</g>', start) + 4);
+            }
+
+            let roof = '';
+            let base = v.roofY;
+            let top = 0;
+            const roofCenter = (v.roofL + v.roofR) / 2;
+            const roofScale = v.id === 'beetle' || v.id === 'pickup' ? 0.9 : 1;
+            const heights = { box: 23, bike: 36, surf: 19 };
+            for (const id of ['box', 'bike', 'surf']) {
+                if (!has(id)) continue;
+                roof += '<g transform="translate(' + roofCenter + ',' + base + ') scale(' + roofScale + ')">' + roofItem(id, c) + '</g>';
+                base -= heights[id] * roofScale;
+            }
+            if (v.id === 'icecream' && !['box','bike','surf'].some(has)) top = -12;
+            if (base < 4) top = Math.floor(base - 5);
+
+            if (has('spoiler')) {
+                if (['suv','van','beetle','atto','ora','icecream','bus','shoe','ufo'].includes(v.id)) {
+                    const sx = v.id === 'beetle' ? 207 : v.roofR - 5;
+                    const sy = v.id === 'beetle' ? 39 : v.roofY + 2;
+                    frontLayer += '<g data-accessory="spoiler">' +
+                        path('M' + sx + ',' + (sy + 8) + ' L' + (sx + 12) + ',' + (sy + 8), 'none', 4) +
+                        path('M' + (sx - 5) + ',' + (sy - 2) + ' H' + (sx + 27) + ' L' + (sx + 24) + ',' + (sy + 6) + ' H' + (sx - 3) + ' Z', a) + '</g>';
+                } else {
+                    const sx = r - 29;
+                    frontLayer += '<g data-accessory="spoiler">' +
+                        path('M' + (sx + 8) + ',46 V37 M' + (sx + 25) + ',46 V37', 'none', 4) +
+                        path('M' + (sx - 2) + ',30 H' + (sx + 39) + ' L' + (sx + 35) + ',38 H' + sx + ' Z', a) + '</g>';
+                }
+            }
+
+            if (has('flag')) {
+                const fx = f + 9;
+                const fy = 45;
+                back += '<g data-accessory="flag">' +
+                    path('M' + fx + ',' + (fy + 3) + ' V13', 'none', 3) +
+                    path('M' + fx + ',13 L' + (fx + 29) + ',20 L' + fx + ',30 Z', '#C084FC') +
+                    '<circle cx="' + fx + '" cy="12" r="2.5" fill="#111"/></g>';
+            }
+
+            let wheels = '';
+            for (const x of v.wheels) {
+                if (has('offroad')) {
+                    wheels += '<g data-accessory="offroad"><circle cx="' + x + '" cy="85" r="18" fill="#1E293B" stroke="#111" stroke-width="6" stroke-dasharray="5 3"/>' +
+                        '<circle cx="' + x + '" cy="85" r="17" fill="#1E293B" stroke="#111" stroke-width="3"/>' +
+                        '<circle cx="' + x + '" cy="85" r="10" fill="#E2E8F0" stroke="#111" stroke-width="2.5"/>' +
+                        path('M' + x + ',76 V94 M' + (x - 9) + ',85 H' + (x + 9), 'none', 2) +
+                        '<circle cx="' + x + '" cy="85" r="3.5" fill="' + a + '" stroke="#111" stroke-width="1.5"/></g>';
+                } else {
+                    wheels += '<circle cx="' + x + '" cy="86" r="15" fill="#1E293B" stroke="#111" stroke-width="4"/>' +
+                        '<circle cx="' + x + '" cy="86" r="6" fill="#FFD93D" stroke="#111" stroke-width="2.5"/>';
+                }
+            }
+
+            const road =
+                '<rect x="8" y="96" width="304" height="12" rx="6" fill="#334155" stroke="#111" stroke-width="3"/>' +
+                [ [25,60], [95,170], [205,295] ].map(p => '<line x1="' + p[0] + '" y1="102" x2="' + p[1] + '" y2="102" stroke="#FFD93D" stroke-width="3" stroke-dasharray="12 10"/>').join('');
+            const puffs = [[10,84,7,''],[22,80,9,' p2'],[35,76,6,' p3']].map(p =>
+                '<circle class="exhaust-puff' + p[3] + '" cx="' + (r + p[0]) + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#FFFFFF" stroke="#111" stroke-width="2.5"/>').join('');
+
+            const html = road + (v.group === 'electric' || v.id === 'ufo' ? '' : puffs) + '<g class="car-body-group">' +
+                '<polygon class="headlight-beam" points="' + f + ',64 ' + Math.max(8, f - 46) + ',48 ' + Math.max(8, f - 46) + ',84" fill="#FFD93D" opacity="0.75"/>' +
+                (v.group ? '' : '<rect x="' + (r - 6) + '" y="79" width="16" height="7" rx="3" fill="#94A3B8"' + S + '/>') +
+                body + stripes + back +
+                (v.group ? '' : '<circle cx="' + (f + 8) + '" cy="64" r="7" fill="#FFF8E7"' + S + '/>' +
+                '<rect x="' + (r - 10) + '" y="56" width="10" height="12" rx="4" fill="#FF9F1C" stroke="#111" stroke-width="2.5"/>') +
+                roof + frontLayer + '</g>' + wheels;
+            return { html, top };
+        }
+
+        const wrap = hero.closest('.hero-car-wrap');
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.id = 'garageOpen';
+        openBtn.className = 'garage-open';
+        openBtn.textContent = '🎨 עיצוב הרכב';
+        openBtn.setAttribute('aria-haspopup', 'dialog');
+        wrap.parentElement.insertBefore(openBtn, wrap.nextSibling);
+
+        const dialog = document.createElement('dialog');
+        dialog.id = 'garageDialog';
+        dialog.className = 'garage-dialog';
+        dialog.dir = 'rtl';
+        dialog.setAttribute('aria-labelledby', 'garageTitle');
+
+        function swatches(kind) {
+            return '<div class="garage-swatches">' + COLORS.map(c =>
+                '<button type="button" class="garage-swatch" data-color-kind="' + kind + '" data-color="' + c[0] +
+                '" aria-label="' + c[1] + '" title="' + c[1] + '" aria-pressed="false" style="background:' + c[0] + '"></button>'
+            ).join('') + '</div>';
+        }
+
+        dialog.innerHTML =
+            '<div class="garage-head"><h2 id="garageTitle">🎨 עיצוב הרכב</h2><button type="button" class="garage-close" id="garageClose" aria-label="סגירה">✕</button></div>' +
+            '<svg id="garagePreview" class="car-svg garage-preview" viewBox="0 -20 320 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="תצוגה מקדימה של הרכב"></svg>' +
+            '<div class="garage-tabs" role="tablist" aria-label="אפשרויות עיצוב">' +
+            '<button type="button" role="tab" id="garageTab-type" data-tab="type" aria-controls="garagePanel-type">סוג רכב</button>' +
+            '<button type="button" role="tab" id="garageTab-color" data-tab="color" aria-controls="garagePanel-color">צבעים</button>' +
+            '<button type="button" role="tab" id="garageTab-acc" data-tab="acc" aria-controls="garagePanel-acc">אביזרים</button></div>' +
+            '<div class="garage-content">' +
+            '<section id="garagePanel-type" role="tabpanel" aria-labelledby="garageTab-type">' +
+            GROUPS.map(group => '<div class="garage-group" data-group="'+group[0]+'"><h3>'+group[1]+'</h3><div class="garage-types">' +
+            VEHICLES.filter(v => (v.group || 'normal') === group[0]).map(v => '<button type="button" class="garage-option garage-type" data-vehicle="' + v.id + '" aria-pressed="false"><svg class="garage-thumb" viewBox="32 -12 256 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><span dir="auto">' + v.name + '</span></button>').join('') +
+            '</div>' + (group[0] === 'electric' ? '<div class="garage-presets" data-presets></div>' : '') + '</div>').join('') +
+            '</section>' +
+            '<section id="garagePanel-color" role="tabpanel" aria-labelledby="garageTab-color"><div class="garage-presets" data-presets></div><h3>צבע הרכב</h3>' + swatches('body') +
+            '<h3>צבע הגג ומסגרות החלונות</h3>' + swatches('accent') + '</section>' +
+            '<section id="garagePanel-acc" role="tabpanel" aria-labelledby="garageTab-acc"><p class="garage-hint">אפשר לבחור כמה אביזרים יחד</p><div class="garage-accs">' +
+            ACCS.map(a => '<button type="button" class="garage-option garage-acc" data-acc="' + a[0] + '" aria-pressed="false"><span class="garage-acc-icon" aria-hidden="true">' + a[1] + '</span><span>' + a[2] + '</span><span class="garage-check" aria-hidden="true"></span></button>').join('') +
+            '</div></section></div>' +
+            '<div class="garage-footer"><button type="button" id="garageReset" class="garage-reset">איפוס לעיצוב המקורי</button><button type="button" id="garageDone" class="garage-done">סיום ✓</button></div>';
+        document.body.appendChild(dialog);
+
+        function initialColors(v) {
+            if (v.presets) return [v.presets[0].body, v.presets[0].accent];
+            return v.defaults || null;
+        }
+
+        const preview = dialog.querySelector('#garagePreview');
+        let activeTab = 'type';
+
+        function render() {
+            const d = draw(cfg, false);
+            hero.setAttribute('viewBox', '0 ' + d.top + ' 320 ' + (115 - d.top));
+            hero.innerHTML = d.html;
+            hero.setAttribute('aria-label', VEHICLES.find(v => v.id === cfg.type).name + ' מחכה לאמא');
+
+            if (!dialog.open) return;
+            const p = draw(cfg, true);
+            const pt = Math.min(-22, p.top);
+            preview.setAttribute('viewBox', '0 ' + pt + ' 320 ' + (115 - pt));
+            preview.innerHTML = p.html;
+
+            dialog.querySelectorAll('[data-presets]').forEach(container => {
+                const v = VEHICLES.find(x => x.id === cfg.type);
+                if (!v.presets) { container.innerHTML = ''; container.hidden = true; return; }
+                container.hidden = false;
+                const focused = container.contains(document.activeElement) ? document.activeElement.dataset.preset : null;
+                container.innerHTML = '<h3>צבעים מומלצים ל־<bdi>' + v.name + '</bdi></h3><div class="garage-preset-grid">' +
+                    v.presets.map((p,i) => '<button type="button" class="garage-preset" data-preset="'+i+'" aria-pressed="'+String(cfg.body === p.body && cfg.accent === p.accent)+'">' +
+                    '<span class="garage-preset-chip" style="background:linear-gradient(135deg,'+p.body+' 0 65%,'+p.accent+' 65% 100%)" aria-hidden="true"></span>' +
+                    '<span>'+p.label+'</span></button>').join('') + '</div>';
+                if (focused !== null) container.querySelector('[data-preset="'+focused+'"]').focus({preventScroll:true});
+            });
+
+            dialog.querySelectorAll('[data-vehicle]').forEach(btn => {
+                const id = btn.dataset.vehicle;
+                btn.setAttribute('aria-pressed', String(cfg.type === id));
+                const v = VEHICLES.find(item => item.id === id);
+                const initial = initialColors(v);
+                const thumb = cfg.type === id ? { type:id, body:cfg.body, accent:cfg.accent, accessories:[] } :
+                    { type:id, body:initial ? initial[0] : cfg.body, accent:initial ? initial[1] : cfg.accent, accessories:[] };
+                btn.querySelector('svg').innerHTML = draw(thumb, true).html;
+            });
+            dialog.querySelectorAll('[data-color]').forEach(btn => {
+                btn.setAttribute('aria-pressed', String(cfg[btn.dataset.colorKind] === btn.dataset.color));
+            });
+            dialog.querySelectorAll('[data-acc]').forEach(btn => {
+                const on = cfg.accessories.includes(btn.dataset.acc);
+                btn.setAttribute('aria-pressed', String(on));
+                btn.querySelector('.garage-check').textContent = on ? '✓' : '';
+            });
+        }
+
+        function setTab(tab) {
+            activeTab = tab;
+            dialog.querySelectorAll('[data-tab]').forEach(btn => {
+                const on = btn.dataset.tab === activeTab;
+                btn.setAttribute('aria-selected', String(on));
+                btn.tabIndex = on ? 0 : -1;
+                dialog.querySelector('#garagePanel-' + btn.dataset.tab).hidden = !on;
+            });
+        }
+
+        openBtn.addEventListener('click', () => {
+            setTab(activeTab);
+            dialog.showModal();
+            document.documentElement.classList.add('garage-lock');
+            render();
+        });
+        function close() { dialog.close(); }
+        dialog.addEventListener('close', () => {
+            document.documentElement.classList.remove('garage-lock');
+            openBtn.focus({ preventScroll: true });
+        });
+        dialog.querySelector('#garageClose').addEventListener('click', close);
+        dialog.querySelector('#garageDone').addEventListener('click', close);
+        dialog.addEventListener('click', e => {
+            if (e.target === dialog) {
+                const rect = dialog.getBoundingClientRect();
+                if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) close();
+                return;
+            }
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.dataset.tab) { setTab(btn.dataset.tab); return; }
+            if (btn.dataset.vehicle) {
+                if (cfg.type !== btn.dataset.vehicle) {
+                    cfg.type = btn.dataset.vehicle;
+                    const initial = initialColors(VEHICLES.find(v => v.id === cfg.type));
+                    if (initial) { cfg.body = initial[0]; cfg.accent = initial[1]; }
+                }
+            }
+            else if (btn.dataset.preset !== undefined) {
+                const v = VEHICLES.find(item => item.id === cfg.type);
+                const p = v.presets && v.presets[Number(btn.dataset.preset)];
+                if (p) { cfg.body = p.body; cfg.accent = p.accent; }
+            }
+            else if (btn.dataset.color) cfg[btn.dataset.colorKind] = btn.dataset.color;
+            else if (btn.dataset.acc) {
+                const id = btn.dataset.acc;
+                cfg.accessories = cfg.accessories.includes(id) ? cfg.accessories.filter(x => x !== id) : cfg.accessories.concat(id);
+            } else if (btn.id === 'garageReset') cfg = defaults();
+            else return;
+            persist();
+            render();
+        });
+        dialog.querySelector('.garage-tabs').addEventListener('keydown', e => {
+            const tabs = ['type', 'color', 'acc'];
+            let i = tabs.indexOf(activeTab);
+            if (e.key === 'ArrowLeft') i = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowRight') i = (i + tabs.length - 1) % tabs.length;
+            else return;
+            e.preventDefault();
+            setTab(tabs[i]);
+            dialog.querySelector('#garageTab-' + tabs[i]).focus();
+        });
+        render();
+    })();
+    </script>
 </body></html>
