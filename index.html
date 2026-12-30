@@ -1096,8 +1096,9 @@
             border-radius: 16px; overflow: hidden; flex-shrink: 0;
             padding: 4px;
         }
-        .garage-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .garage-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
         .garage-tabs button {
+            padding: 2px; font-size: .9rem;
             min-height: 44px; border: 2.5px solid var(--ink); border-radius: 12px;
             background: var(--white); color: var(--ink); font: inherit;
             font-weight: 900; cursor: pointer;
@@ -1168,6 +1169,17 @@
         }
         .garage-preset[aria-pressed="true"] { background: #DDF8E1; box-shadow: inset 0 0 0 2px var(--ink); }
         .garage-preset-chip { width: 25px; height: 25px; flex-shrink: 0; border: 2px solid var(--ink); border-radius: 50%; }
+        .passenger-count { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; font-weight:900; }
+        .passenger-count > div { display:grid; grid-template-columns:repeat(4,42px); gap:6px; }
+        .passenger-count button { min-height:40px; padding:3px; border-radius:11px; }
+        .passenger-seats { display:grid; grid-template-columns:repeat(var(--seats,3),minmax(0,1fr)); gap:7px; margin-bottom:10px; }
+        .passenger-seat { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px 2px; min-height:66px; min-width:0; line-height:1.15; }
+        .passenger-seat[hidden] { display:none !important; }
+        .passenger-seat-emoji { font-size:1.8rem; line-height:1.15; }
+        .passenger-seat-label { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.78rem; }
+        .passenger-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+        .passenger-emoji { min-height:43px; padding:2px; border-radius:11px; font-size:1.65rem; line-height:1; }
+        .passenger-auto { display:block; margin:10px auto 0; padding:7px 12px; border:2px solid var(--ink); border-radius:12px; background:white; color:var(--ink); font:inherit; font-size:.86rem; font-weight:800; cursor:pointer; min-height:38px; }
     </style>
 </head>
 <body>
@@ -1180,7 +1192,7 @@
                 <div class="hero-title-wrap">
                     <span class="comic-sticker">משחק משפחתי באוטו!</span>
                     <h1 class="hero-title">מתי אמא מגיעה לאוטו?</h1>
-                    <p class="hero-sub">כולם כבר חגורים... עובד 100% אופליין! <span style="display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:rgba(17,17,17,0.1);font-size:0.75rem;font-weight:700;letter-spacing:0.02em;">v1.1</span></p>
+                    <p class="hero-sub">כולם כבר חגורים... עובד 100% אופליין! <span style="display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:rgba(17,17,17,0.1);font-size:0.75rem;font-weight:700;letter-spacing:0.02em;">v1.2</span></p>
                 </div>
                 <button id="soundToggle" class="sound-btn" title="השתק / הפעל צלילים" aria-label="השתק או הפעל צלילים">🔊</button>
             </div>
@@ -1664,6 +1676,7 @@
 
             document.getElementById('playerCountBadge').textContent = `${state.players.length} שחקנים`;
             validateStartButton();
+            window.dispatchEvent(new Event('mom-players-changed'));
         }
 
         function cycleAvatar(idx) {
@@ -2155,7 +2168,6 @@
         const KEY = 'momCarGameGarage_v1';
         const hero = document.querySelector('.hero-car-wrap .car-svg');
         if (!hero) return;
-        const original = hero.innerHTML;
 
         const COLORS = [
             ['#FF5D5D', 'אדום'], ['#4D96FF', 'כחול'], ['#6BCB77', 'ירוק'],
@@ -2173,10 +2185,10 @@
         const ACCS = [
             ['box', '🧳', 'ארגז גג'],
             ['surf', '🏄', 'גלשן'],
-            ['bike', '🚲', 'אופניים'],
+            ['duck', '🐥', 'ברווז גומי ענק'],
             ['spoiler', '🏁', 'ספוילר'],
             ['flag', '🚩', 'דגל'],
-            ['stripes', '⚡', 'פסי מרוץ'],
+            ['flames', '🔥', 'להבות'],
             ['offroad', '🛞', 'גלגלי שטח']
         ];
         const ALLOWED_COLORS = COLORS.map(c => c[0]);
@@ -2302,7 +2314,17 @@
             return '';
         }
 
-        const defaults = () => ({ type: 'sedan', body: '#FF5D5D', accent: '#4D96FF', accessories: [] });
+        const FACES = [
+            ['👨','אבא'], ['👩','אימא'], ['👦','ילד'], ['👧','ילדה'], ['🧒','נער'], ['👶','תינוק'],
+            ['🧔','מזוקן'], ['👴','סבא'], ['👵','סבתא'], ['🤓','חכם'], ['😎','מגניב'], ['🥸','מחופש'],
+            ['🤠','קאובוי'], ['🤡','ליצן'], ['👽','חייזר'], ['🤖','רובוט'], ['🐶','כלב'], ['🐱','חתול'],
+            ['🦊','שועל'], ['🐼','פנדה'], ['🐸','צפרדע'], ['🐵','קוף'], ['🦁','אריה'], ['🐯','נמר'],
+            ['😂','צוחק'], ['🥳','חוגג'], ['😴','ישן'], ['😮','מופתע'], ['🦸‍♂️','גיבור־על'], ['🦸‍♀️','גיבורת־על']
+        ];
+        const defaults = () => ({
+            type: 'sedan', body: '#FF5D5D', accent: '#4D96FF', accessories: [],
+            passengerCount: 3, passengers: [null, null, null, null]
+        });
         let cfg = defaults();
 
         try {
@@ -2314,17 +2336,118 @@
                 if (Array.isArray(saved.accessories)) {
                     cfg.accessories = ACCS.map(a => a[0]).filter(id => saved.accessories.includes(id));
                 }
+                if (Number.isInteger(saved.passengerCount) && saved.passengerCount >= 1 && saved.passengerCount <= 4) {
+                    cfg.passengerCount = saved.passengerCount;
+                }
+                if (Array.isArray(saved.passengers)) {
+                    cfg.passengers = [0,1,2,3].map(i => FACES.some(f => f[0] === saved.passengers[i]) ? saved.passengers[i] : null);
+                }
+                if (Array.isArray(saved.accessories) && saved.accessories.some(id => !ACCS.some(a => a[0] === id))) {
+                    saved.accessories = cfg.accessories;
+                    localStorage.setItem(KEY, JSON.stringify(saved));
+                }
             }
         } catch (e) {}
 
         function persist() {
             try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
         }
-        function isDefault(c) {
-            const d = defaults();
-            return c.type === d.type && c.body === d.body && c.accent === d.accent && !c.accessories.length;
+
+        function currentPlayers() {
+            try {
+                if (state && Array.isArray(state.players) && state.players.length) return state.players;
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+                if (saved && Array.isArray(saved.players) && saved.players.length) return saved.players;
+            } catch (e) {}
+            return DEFAULT_PLAYERS;
+        }
+        function passengerEmoji(c, i) {
+            if (c.passengers && c.passengers[i]) return c.passengers[i];
+            const players = currentPlayers();
+            const player = players.length ? players[i % players.length] : null;
+            const avatar = player && player.avatar;
+            if (avatar && (AVATARS.includes(avatar) || FACES.some(f => f[0] === avatar))) return avatar;
+            return ['👨','👧','👦','🧒'][i % 4];
         }
 
+        // Passenger centers and sizes for every vehicle and passenger count.
+        const SEATS = {
+            sedan: {
+                1:[[141,39,18]], 2:[[141,39,18],[188,39,18]],
+                3:[[140,39,18],[178,39.5,17],[197,40,16.5]],
+                4:[[129,40,16],[148.5,39,17],[177,39.5,16.5],[197,40,16.5]]
+            },
+            suv: {
+                1:[[120,35.5,21]], 2:[[120,35.5,21],[165.5,35.5,22]],
+                3:[[120,35.5,21],[165.5,35.5,22],[213,35.5,22]],
+                4:[[120,35.5,21],[155,35.5,20],[176,35.5,20],[213,35.5,22]]
+            },
+            van: {
+                1:[[111,36.5,20]], 2:[[111,36.5,20],[157,36.5,22]],
+                3:[[111,36.5,20],[157,36.5,22],[213.5,36.5,22]],
+                4:[[110,36.5,20],[157,36.5,22],[201,36.5,21],[225,36.5,21]]
+            },
+            pickup: {
+                1:[[109,37,17]], 2:[[109,37,17],[149,37,17]],
+                3:[[108,37,17],[140,37.5,16],[159,37.5,16]],
+                4:[[102,38,15],[118,37.5,15],[138.5,37.5,15],[157.5,37.5,15]]
+            },
+            beetle: {
+                1:[[128,38,18]], 2:[[128,38,18],[171,39,18]],
+                3:[[124,38,18],[161,38.5,17],[180,40,16]],
+                4:[[114,40,15.5],[133,37.5,17],[161,38.5,17],[180,40,16]]
+            },
+            atto: {
+                1:[[136,37.5,16.5]], 2:[[136,37.5,16.5],[190,37.5,16.5]],
+                3:[[135,37.5,16.5],[180,37.5,16.5],[202,37.5,16]],
+                4:[[122,38,15.5],[143,37.5,15.5],[179,37.5,16.5],[201,37.5,16]]
+            },
+            ora: {
+                1:[[127,37.5,18]], 2:[[127,37.5,18],[179,37.5,18]],
+                3:[[126,37.5,18],[163,37.5,17.5],[183,37.5,17.5]],
+                4:[[113,38,16],[133,37,17],[164,37.5,17],[187,37.5,17]]
+            },
+            bathtub: {
+                1:[[147,32,22]], 2:[[130,32,22],[162,32,22]],
+                3:[[115,32,22],[143,32,22],[171,32,22]],
+                4:[[112,32,21],[135,32,21],[158,32,21],[181,32,21]]
+            },
+            banana: {
+                1:[[147,51,22]], 2:[[130,50,22],[165,50,22]],
+                3:[[116,49,21],[146,51,21],[177,49,21]],
+                4:[[106,46,20],[131,50,20],[158,50,20],[185,47,20]]
+            },
+            cart: {
+                1:[[146,37,25]], 2:[[124,37,25],[169,37,25]],
+                3:[[113,37,23],[146,37,23],[180,37,23]],
+                4:[[90,37,23],[128,37,23],[166,37,23],[204,37,23]]
+            },
+            rocket: {
+                1:[[151,48.5,22]], 2:[[131,48.5,22],[171,48.5,22]],
+                3:[[117,48.5,21],[150,48.5,21],[184,48.5,21]],
+                4:[[112,48.5,21],[138,48.5,21],[164,48.5,21],[190,48.5,21]]
+            },
+            icecream: {
+                1:[[103,37,15]], 2:[[103,37,15],[179,53,17]],
+                3:[[103,37,15],[155,53,17],[204,53,17]],
+                4:[[103,37,15],[145,53,17],[179,53,17],[213,53,17]]
+            },
+            bus: {
+                1:[[122,40.5,22]], 2:[[122,40.5,22],[156,40.5,22]],
+                3:[[122,40.5,22],[156,40.5,22],[190,40.5,22]],
+                4:[[122,40.5,22],[156,40.5,22],[190,40.5,22],[224,40.5,22]]
+            },
+            shoe: {
+                1:[[188,17,23]], 2:[[173,17,23],[202,17,23]],
+                3:[[164,18,21],[188,18,21],[212,18,21]],
+                4:[[155,19,17.5],[174,19,17.5],[193,19,17.5],[212,19,17.5]]
+            },
+            ufo: {
+                1:[[149,34,23]], 2:[[134,34,23],[165,34,23]],
+                3:[[122,36,21],[149,34,22],[176,36,21]],
+                4:[[112,37,19],[136,35,20],[161,35,20],[186,37,19]]
+            }
+        };
         const S = ' stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
         function path(d, fill, sw) {
             return '<path d="' + d + '" fill="' + fill + '" stroke="#111" stroke-width="' + (sw || 3) + '" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -2348,15 +2471,18 @@
                     path('M-42,-9 H43', 'none', 2) +
                     path('M-10,-16 L-4,-3 M3,-16 L9,-3', 'none', 3) + '</g>';
             }
-            return '<g data-accessory="bike">' +
-                '<circle cx="-20" cy="-11" r="10" fill="#E0F4FF"' + S + '/>' +
-                '<circle cx="20" cy="-11" r="10" fill="#E0F4FF"' + S + '/>' +
-                path('M-20,-11 L-8,-27 L2,-11 Z M-8,-27 H13 L20,-11 M13,-27 L2,-11 M13,-27 L11,-33 H17 M-8,-27 L-10,-31 M-15,-31 H-5', 'none', 5) +
-                '<path d="M-20,-11 L-8,-27 L2,-11 Z M-8,-27 H13 L20,-11 M13,-27 L2,-11" fill="none" stroke="#FF9F1C" stroke-width="2.2" stroke-linejoin="round"/></g>';
+            return '<g data-accessory="duck">' +
+                path('M-30,-21 Q-23,-18 -16,-19 C-8,-24 18,-24 24,-16 Q30,-20 35,-20 Q34,-2 12,0 H-9 Q-28,-1 -30,-21 Z', '#FFD93D', 3) +
+                '<circle cx="-12" cy="-27" r="13" fill="#FFE94D"' + S + '/>' +
+                '<circle cx="-16" cy="-30" r="2.2" fill="#111"/>' +
+                '<ellipse cx="-6" cy="-23" rx="3" ry="1.8" fill="#FF9F9F"/>' +
+                path('M-23,-26 Q-37,-29 -39,-23 Q-36,-17 -22,-20 Z', '#FF9F1C', 2.5) +
+                path('M-3,-14 Q10,-18 17,-12 Q12,-4 0,-6 Q-6,-8 -3,-14 Z', '#FFBD2E', 2.3) +
+                path('M21,-15 L23,-1', 'none', 6)+
+                path('M21,-15 L23,-1', 'none', 3).replace('stroke="#111"', 'stroke="#C084FC"') +
+                '</g>';
         }
-
         function draw(c, forPreview) {
-            if (isDefault(c) && !forPreview) return { html: original, top: 0 };
             const v = VEHICLES.find(x => x.id === c.type) || VEHICLES[0];
             const b = c.body, a = c.accent;
             const has = id => c.accessories.includes(id);
@@ -2409,31 +2535,31 @@
 
             if (v.group) body = specialVehicle(v, b, a);
 
+            // Replace the original fixed faces with the selected passengers.
+            body = body.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, '');
+            const count = c.passengerCount || 3;
+            const seats = (SEATS[v.id] || SEATS.sedan)[count];
+            const passengers = '<g class="car-passengers">' + seats.map((seat,i) =>
+                '<text data-passenger="' + i + '" direction="ltr" x="' + seat[0] + '" y="' + seat[1] +
+                '" font-size="' + seat[2] + '" text-anchor="middle" dominant-baseline="central">' +
+                passengerEmoji(c,i) + '</text>').join('') + '</g>';
+            body += passengers;
+
             const f = v.front, r = v.rear;
             let stripes;
-            if (has('stripes')) {
-                const stripe = b === '#FFF8E7' ? '#FF5D5D' : '#FFFFFF';
-                stripes = '<g data-accessory="stripes">' +
-                    '<rect x="' + (f + 20) + '" y="60" width="' + (r - f - 34) + '" height="7" rx="2" fill="' + stripe + '" stroke="#111" stroke-width="1.8"/>' +
-                    '<rect x="' + (f + 20) + '" y="69" width="' + (r - f - 48) + '" height="4" rx="2" fill="' + stripe + '"/>';
-                for (let i = 0; i < 6; i++) {
-                    stripes += '<rect x="' + (r - 72 + i * 7) + '" y="' + (62 + (i % 2) * 2) + '" width="4" height="3" fill="#111"/>';
-                }
-                stripes += '</g>';
+            if (has('flames')) {
+                const fy = v.id === 'banana' ? 76 : v.id === 'cart' ? 61 : v.id === 'icecream' ? 74 : v.id === 'bus' ? 64 : 67;
+                const fx = (v.wheels[0] + v.wheels[1]) / 2;
+                const outer = 'M-47,-7 C-37,-8 -30,-11 -22,-16 C-23,-11 -19,-9 -13,-9 C-4,-10 1,-14 8,-17 C5,-11 7,-9 14,-8 C27,-8 38,-12 49,-16 C42,-6 34,-2 25,0 C32,2 37,4 41,7 C27,7 17,7 9,9 C12,12 13,14 12,15 C0,11 -12,11 -23,12 C-32,12 -40,11 -46,9 C-52,4 -52,-3 -47,-7 Z';
+                stripes = '<g data-accessory="flames" transform="translate(' + fx + ',' + fy + ')">' +
+                    path(outer, b === '#FF9F1C' || b === '#FFD93D' ? '#FF5D5D' : '#FF9F1C', 2.8) +
+                    '<g transform="translate(-10,1) scale(.72,.52)">' + path(outer, '#FFE94D', 0.01).replace('stroke-width="0.01"', 'stroke-width="2"') + '</g></g>';
             } else {
                 const lineColor = b === '#FFD93D' ? '#FFFFFF' : '#FFD93D';
-                stripes = '<rect x="' + (f + 8) + '" y="64" width="' + (r - f - 16) + '" height="7" rx="3.5" fill="' + lineColor + '" stroke="#111" stroke-width="2.5"/>';
+                stripes = v.group ? '' : '<rect x="' + (f + 8) + '" y="64" width="' + (r - f - 16) + '" height="7" rx="3.5" fill="' + lineColor + '" stroke="#111" stroke-width="2.5"/>';
             }
 
-            if (v.group && !has('stripes')) stripes = '';
-            else if (v.group && has('stripes')) {
-                // Keep optional racing stripes within the main body of each vehicle.
-                const stripeColor = (b === '#FFF8E7' || b === '#F1F2EE') ? '#FF5D5D' : '#FFFFFF';
-                const sy = v.id === 'banana' ? 73 : 68;
-                stripes = '<g data-accessory="stripes"><rect x="122" y="'+sy+'" width="55" height="5" rx="2" fill="'+stripeColor+'" stroke="#111" stroke-width="1.5"/><rect x="132" y="'+(sy+6)+'" width="40" height="3" rx="1.5" fill="'+stripeColor+'"/></g>';
-            }
-
-            if (v.id === 'icecream' && ['box','bike','surf'].some(has)) {
+            if (v.id === 'icecream' && ['box','duck','surf'].some(has)) {
                 const start = body.indexOf('<g transform="translate(181,20)">');
                 if (start >= 0) body = body.slice(0, start) + body.slice(body.indexOf('</g>', start) + 4);
             }
@@ -2441,30 +2567,54 @@
             let roof = '';
             let base = v.roofY;
             let top = 0;
-            const roofCenter = (v.roofL + v.roofR) / 2;
+            const passengerTop = Math.min(...seats.map(seat => seat[1] - seat[2] / 2));
+            if (['shoe','bathtub','banana'].includes(v.id)) base = Math.min(base, Math.floor(passengerTop - 2));
+            const roofCenter = (v.roofL + v.roofR) / 2 - (has('spoiler') ? 12 : 0);
             const roofScale = v.id === 'beetle' || v.id === 'pickup' ? 0.9 : 1;
-            const heights = { box: 23, bike: 36, surf: 19 };
-            for (const id of ['box', 'bike', 'surf']) {
+            const heights = { box: 23, duck: 43, surf: 19 };
+            for (const id of ['box', 'duck', 'surf']) {
                 if (!has(id)) continue;
                 roof += '<g transform="translate(' + roofCenter + ',' + base + ') scale(' + roofScale + ')">' + roofItem(id, c) + '</g>';
                 base -= heights[id] * roofScale;
             }
-            if (v.id === 'icecream' && !['box','bike','surf'].some(has)) top = -12;
             if (base < 4) top = Math.floor(base - 5);
+            for (const seat of seats) top = Math.min(top, Math.floor(seat[1] - seat[2] * .7 - 2), 0);
+            if (v.id === 'icecream' && !['box','duck','surf'].some(has)) top = Math.min(top, -12);
 
             if (has('spoiler')) {
-                if (['suv','van','beetle','atto','ora','icecream','bus','shoe','ufo'].includes(v.id)) {
-                    const sx = v.id === 'beetle' ? 207 : v.roofR - 5;
-                    const sy = v.id === 'beetle' ? 39 : v.roofY + 2;
-                    frontLayer += '<g data-accessory="spoiler">' +
-                        path('M' + sx + ',' + (sy + 8) + ' L' + (sx + 12) + ',' + (sy + 8), 'none', 4) +
-                        path('M' + (sx - 5) + ',' + (sy - 2) + ' H' + (sx + 27) + ' L' + (sx + 24) + ',' + (sy + 6) + ' H' + (sx - 3) + ' Z', a) + '</g>';
-                } else {
-                    const sx = r - 29;
-                    frontLayer += '<g data-accessory="spoiler">' +
-                        path('M' + (sx + 8) + ',46 V37 M' + (sx + 25) + ',46 V37', 'none', 4) +
-                        path('M' + (sx - 2) + ',30 H' + (sx + 39) + ' L' + (sx + 35) + ',38 H' + sx + ' Z', a) + '</g>';
-                }
+                // [wing x, wing y, left foot x/y, right foot x/y].
+                // Both feet sit on the rear of the vehicle.
+                const mounts = {
+                    sedan:[238,49, 222,49, 236,50],
+                    suv:[234,20, 216,18, 233,22],
+                    van:[238,21, 220,18, 237,21],
+                    pickup:[235,46, 224,47, 242,47],
+                    beetle:[232,48, 216,47, 229,54],
+                    atto:[230,25, 211,22, 230,31],
+                    ora:[228,34, 208,29, 223,44],
+                    bathtub:[229,45, 211,45, 232,45],
+                    banana:[235,42, 218,49, 239,37],
+                    cart:[231,32, 213,32, 232,32],
+                    rocket:[228,27, 207,26, 228,27],
+                    icecream:[237,21, 218,21, 237,21],
+                    bus:[239,16, 220,16, 239,16],
+                    shoe:[240,36, 225,32, 235,43],
+                    ufo:[226,52, 210,50, 236,53]
+                };
+                const m = mounts[v.id] || [r-18,46,r-30,46,r-6,46];
+                const wing = (a !== b) ? a : (b === '#C084FC' ? '#FF5D5D' : '#C084FC');
+                const lx=m[2]-m[0], ly=m[3]-m[1], rx=m[4]-m[0], ry=m[5]-m[1];
+                const struts = 'M'+lx+','+ly+' L-13,-21 M'+rx+','+ry+' L18,-24';
+                frontLayer += '<g data-accessory="spoiler" transform="translate(' + m[0] + ',' + m[1] + ')">' +
+                    '<path d="' + struts + '" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/>' +
+                    '<path d="' + struts + '" fill="none" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>' +
+                    '<rect x="'+(lx-7)+'" y="'+(ly-2)+'" width="14" height="5" rx="2" fill="#334155" stroke="#111" stroke-width="2.5"/>' +
+                    '<rect x="'+(rx-7)+'" y="'+(ry-2)+'" width="14" height="5" rx="2" fill="#334155" stroke="#111" stroke-width="2.5"/>' +
+                    path('M-38,-23 Q-40,-31 -30,-31 L29,-37 Q37,-38 39,-42 L43,-29 Q43,-21 34,-20 L-29,-15 Q-36,-15 -38,-23 Z', wing, 4) +
+                    path('M31,-41 Q33,-44 37,-43 L45,-40 L44,-14 Q44,-11 40,-12 L31,-15 Z', '#FFD93D', 3.5) +
+                    path('M-28,-24 L23,-29', 'none', 3).replace('stroke="#111"', 'stroke="#FFF8E7"') +
+                    '</g>';
+                top = Math.min(top, Math.floor(m[1] - 49));
             }
 
             if (has('flag')) {
@@ -2534,6 +2684,7 @@
             '<div class="garage-tabs" role="tablist" aria-label="אפשרויות עיצוב">' +
             '<button type="button" role="tab" id="garageTab-type" data-tab="type" aria-controls="garagePanel-type">סוג רכב</button>' +
             '<button type="button" role="tab" id="garageTab-color" data-tab="color" aria-controls="garagePanel-color">צבעים</button>' +
+            '<button type="button" role="tab" id="garageTab-passengers" data-tab="passengers" aria-controls="garagePanel-passengers">נוסעים</button>' +
             '<button type="button" role="tab" id="garageTab-acc" data-tab="acc" aria-controls="garagePanel-acc">אביזרים</button></div>' +
             '<div class="garage-content">' +
             '<section id="garagePanel-type" role="tabpanel" aria-labelledby="garageTab-type">' +
@@ -2545,7 +2696,16 @@
             '<h3>צבע הגג ומסגרות החלונות</h3>' + swatches('accent') + '</section>' +
             '<section id="garagePanel-acc" role="tabpanel" aria-labelledby="garageTab-acc"><p class="garage-hint">אפשר לבחור כמה אביזרים יחד</p><div class="garage-accs">' +
             ACCS.map(a => '<button type="button" class="garage-option garage-acc" data-acc="' + a[0] + '" aria-pressed="false"><span class="garage-acc-icon" aria-hidden="true">' + a[1] + '</span><span>' + a[2] + '</span><span class="garage-check" aria-hidden="true"></span></button>').join('') +
-            '</div></section></div>' +
+            '</div></section>' +
+            '<section id="garagePanel-passengers" role="tabpanel" aria-labelledby="garageTab-passengers" hidden>' +
+            '<div class="passenger-count"><span id="passengerCountLabel">כמה נוסעים?</span><div role="group" aria-labelledby="passengerCountLabel">' +
+            [1,2,3,4].map(n => '<button type="button" class="garage-option" data-passenger-count="' + n + '" aria-pressed="false">' + n + '</button>').join('') +
+            '</div></div><div class="passenger-seats" id="passengerSeats" role="group" aria-label="בחירת מושב">' +
+            [0,1,2,3].map(i => '<button type="button" class="garage-option passenger-seat" data-seat="' + i + '" aria-pressed="false"><span class="passenger-seat-emoji" aria-hidden="true"></span><span class="passenger-seat-label"></span></button>').join('') +
+            '</div><p class="garage-hint" id="passengerHint" aria-live="polite"></p><div class="passenger-grid" role="group" aria-labelledby="passengerHint">' +
+            FACES.map(f => '<button type="button" class="garage-option passenger-emoji" data-face="' + f[0] + '" aria-label="' + f[1] + '" title="' + f[1] + '" aria-pressed="false">' + f[0] + '</button>').join('') +
+            '</div><button type="button" class="passenger-auto" id="passengerAuto">לפי הדמויות של השחקנים</button></section>' +
+            '</div>' +
             '<div class="garage-footer"><button type="button" id="garageReset" class="garage-reset">איפוס לעיצוב המקורי</button><button type="button" id="garageDone" class="garage-done">סיום ✓</button></div>';
         document.body.appendChild(dialog);
 
@@ -2556,6 +2716,7 @@
 
         const preview = dialog.querySelector('#garagePreview');
         let activeTab = 'type';
+        let activeSeat = 0;
 
         function render() {
             const d = draw(cfg, false);
@@ -2586,8 +2747,8 @@
                 btn.setAttribute('aria-pressed', String(cfg.type === id));
                 const v = VEHICLES.find(item => item.id === id);
                 const initial = initialColors(v);
-                const thumb = cfg.type === id ? { type:id, body:cfg.body, accent:cfg.accent, accessories:[] } :
-                    { type:id, body:initial ? initial[0] : cfg.body, accent:initial ? initial[1] : cfg.accent, accessories:[] };
+                const thumb = cfg.type === id ? { ...cfg, accessories:[] } :
+                    { ...cfg, type:id, body:initial ? initial[0] : cfg.body, accent:initial ? initial[1] : cfg.accent, accessories:[] };
                 btn.querySelector('svg').innerHTML = draw(thumb, true).html;
             });
             dialog.querySelectorAll('[data-color]').forEach(btn => {
@@ -2597,6 +2758,26 @@
                 const on = cfg.accessories.includes(btn.dataset.acc);
                 btn.setAttribute('aria-pressed', String(on));
                 btn.querySelector('.garage-check').textContent = on ? '✓' : '';
+            });
+            if (activeSeat >= cfg.passengerCount) activeSeat = cfg.passengerCount - 1;
+            dialog.querySelectorAll('[data-passenger-count]').forEach(btn => {
+                btn.setAttribute('aria-pressed', String(Number(btn.dataset.passengerCount) === cfg.passengerCount));
+            });
+            dialog.querySelector('#passengerSeats').style.setProperty('--seats', String(cfg.passengerCount));
+            dialog.querySelectorAll('[data-seat]').forEach(btn => {
+                const i = Number(btn.dataset.seat);
+                const emoji = passengerEmoji(cfg,i);
+                const label = i === 0 ? 'נהג/ת' : 'נוסע/ת ' + (i + 1);
+                btn.hidden = i >= cfg.passengerCount;
+                btn.setAttribute('aria-pressed', String(i === activeSeat));
+                btn.setAttribute('aria-label', label + ' ' + emoji);
+                btn.querySelector('.passenger-seat-emoji').textContent = emoji;
+                btn.querySelector('.passenger-seat-label').textContent = label;
+            });
+            dialog.querySelector('#passengerHint').textContent =
+                'בחרו דמות עבור ' + (activeSeat === 0 ? 'הנהג/ת' : 'נוסע/ת ' + (activeSeat + 1));
+            dialog.querySelectorAll('[data-face]').forEach(btn => {
+                btn.setAttribute('aria-pressed', String(btn.dataset.face === passengerEmoji(cfg,activeSeat)));
             });
         }
 
@@ -2648,13 +2829,21 @@
             else if (btn.dataset.acc) {
                 const id = btn.dataset.acc;
                 cfg.accessories = cfg.accessories.includes(id) ? cfg.accessories.filter(x => x !== id) : cfg.accessories.concat(id);
-            } else if (btn.id === 'garageReset') cfg = defaults();
+            }
+            else if (btn.dataset.passengerCount) {
+                cfg.passengerCount = Number(btn.dataset.passengerCount);
+                if (activeSeat >= cfg.passengerCount) activeSeat = cfg.passengerCount - 1;
+            }
+            else if (btn.dataset.seat !== undefined) activeSeat = Number(btn.dataset.seat);
+            else if (btn.dataset.face) cfg.passengers[activeSeat] = btn.dataset.face;
+            else if (btn.id === 'passengerAuto') cfg.passengers = [null,null,null,null];
+            else if (btn.id === 'garageReset') cfg = defaults();
             else return;
             persist();
             render();
         });
         dialog.querySelector('.garage-tabs').addEventListener('keydown', e => {
-            const tabs = ['type', 'color', 'acc'];
+            const tabs = ['type', 'color', 'passengers', 'acc'];
             let i = tabs.indexOf(activeTab);
             if (e.key === 'ArrowLeft') i = (i + 1) % tabs.length;
             else if (e.key === 'ArrowRight') i = (i + tabs.length - 1) % tabs.length;
@@ -2662,6 +2851,14 @@
             e.preventDefault();
             setTab(tabs[i]);
             dialog.querySelector('#garageTab-' + tabs[i]).focus();
+        });
+        let playerSignature = '';
+        window.addEventListener('mom-players-changed', () => {
+            const signature = [0,1,2,3].map(i => passengerEmoji({passengers:[]},i)).join('|');
+            if (signature !== playerSignature) {
+                playerSignature = signature;
+                render();
+            }
         });
         render();
     })();
